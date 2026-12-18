@@ -1,0 +1,8 @@
+{
+  "name": "iceh-calculadora",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
