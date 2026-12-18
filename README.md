@@ -1,42 +1,50 @@
 # ICEH — Índice de Consequências Econômicas Humanas
 
-Projeto de pesquisa e sistema de acompanhamento das consequências econômicas e humanas de crises, conflitos, desastres e outros eventos de grande impacto.
+Projeto de pesquisa e sistema integrado de análise das consequências econômicas e humanas de crises, conflitos, desastres, políticas e choques sistêmicos.
 
 **Criador e proponente:** Adriano Gomes da Silva  
 **Repositório:** público  
-**Idioma principal:** português (Brasil)
+**Idioma principal:** português (Brasil)  
+**Estado:** reconstrução metodológica e desenvolvimento em andamento.
 
-## Princípios
+## Objetivo
 
-- Rastreabilidade: todo dado publicado deve indicar fonte, período, unidade, transformação e versão.
-- Separação entre fatos observados, declarações oficiais, estimativas independentes, hipóteses e projeções.
-- Ausência de dados não é zero; dado ausente ou inválido bloqueia o cálculo correspondente.
-- Não redistribuir pesos quando um componente estiver ausente.
-- Evitar dupla contagem e não confundir correlação com causalidade.
-- Não publicar um resultado oficial sem evidência suficiente e memória de cálculo reproduzível.
-- Preservar decisões metodológicas e histórico de versões.
+Construir um índice rastreável para analisar consequências humanas e econômicas em diferentes eventos, populações, países e horizontes temporais. O ICEH não é um julgamento moral de indivíduos nem um índice direcionado contra uma pessoa.
 
-## Situação inicial deste repositório
-
-Este repositório foi criado para organizar a futura aplicação PWA, calculadora, painel, documentação e trilha de auditoria do ICEH. O conteúdo metodológico histórico e a planilha mestra ainda precisam ser recuperados e conferidos antes de importar limites, mapeamentos, séries ou pontuações.
-
-**Não há, nesta versão inicial, um valor oficial calculado do ICEH.**
-
-## Estrutura planejada
-
-- `/app` — aplicação web progressiva (PWA).
-- `/docs` — metodologia, definições, decisões e documentação.
-- `/data` — dados aprovados, metadados e fontes (sem inserir valores não verificados).
-- `/audit` — registros de validação, alterações e memória de cálculo.
-
-## Fórmula de referência registrada
-
-A estrutura geral informada para o índice é:
+## Base matemática preservada
 
 `ICEH = 0,5 × R + 0,5 × F`
 
-com R formado por cinco componentes (R1–R5) e F por seis componentes (F1–F6). A implementação operacional depende da recuperação e conferência das definições, limites, escalas, regras e mapeamentos aprovados. Nenhum componente ausente será tratado como zero.
+- R reúne R1–R5; cada componente representa 10% do ICEH.
+- F reúne F1–F6; cada componente representa 1/12 do ICEH.
+- Escala de componentes: 0–100, conforme definição e normalização próprias.
+
+Quando todos os componentes estiverem válidos:
+
+`R = (R1 + R2 + R3 + R4 + R5) / 5`  
+`F = (F1 + F2 + F3 + F4 + F5 + F6) / 6`
+
+Ausência de dado não é zero. Não há redistribuição de pesos. O cálculo oficial fica bloqueado se algum componente obrigatório estiver ausente ou inválido.
+
+## Reconstrução em andamento
+
+O projeto não ficará paralisado pela ausência de arquivos antigos. O material existente será preservado e as partes ausentes serão reconstruídas em versões identificadas, seguindo os objetivos originais e os princípios de evidência e rastreabilidade.
+
+- [Plano de reconstrução metodológica](docs/reconstrucao-metodologica.md)
+- [Modelo de fichas dos componentes](data/modelo-componentes-reconstrucao.json)
+- [Registro metodológico inicial](docs/metodologia-inicial.md)
+
+Cada informação terá um estado: **recuperado**, **reconstruído — proposta**, **em validação**, **aprovado** ou **bloqueado**. Uma reconstrução nunca será apresentada como documento histórico recuperado.
+
+## Princípios de integridade
+
+- Toda informação deve indicar fonte, período, unidade, transformação e versão.
+- Separar observações, declarações oficiais, estimativas independentes, hipóteses e projeções.
+- Não confundir correlação com causalidade nem atribuir automaticamente toda variação ao evento estudado.
+- Evitar dupla contagem; distinguir estoque, fluxo, dano, perda e efeito direto ou indireto.
+- Não inventar limites, mapeamentos U1–U11, séries ou resultados históricos ausentes.
+- Preservar decisões metodológicas e memória de cálculo reproduzível.
 
 ## Transparência
 
-Como este repositório é público, não inclua dados pessoais, credenciais, tokens, documentos privados ou informações protegidas. Antes de publicar bases ou documentos históricos, confira direitos de uso e eventuais dados sensíveis.
+Este repositório é público. Não incluir dados pessoais, credenciais, tokens, documentos privados ou informações protegidas. Nenhum resultado será chamado de oficial antes da validação metodológica e matemática.
