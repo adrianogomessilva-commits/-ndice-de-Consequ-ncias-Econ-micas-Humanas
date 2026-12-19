@@ -1,8 +1,17 @@
 {
   "name": "iceh-calculadora",
   "private": true,
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "prepare:android": "bash scripts/prepare-android-web.sh"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.0.0",
+    "@capacitor/core": "8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.0.0"
   }
 }
