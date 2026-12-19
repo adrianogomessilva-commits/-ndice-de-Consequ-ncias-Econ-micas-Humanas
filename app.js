@@ -4,7 +4,7 @@ const STORE="iceh-local-records-v1";
 const root=document.querySelector("#groups");
 for(const [group,...items] of GROUPS){
  const section=document.createElement("section");section.className="group";
- const h=document.createElement("h3");h.textContent=group==="R"?"Dimensão R — 5 componentes":"Dimensão F — 6 componentes";section.append(h);
+ const h=document.createElement("h3");h.textContent=group==="R"?"Consequências na economia real — R1 a R5":"Repercussões financeiras — F1 a F6";section.append(h);
  const fields=document.createElement("div");fields.className="fields";
  for(const item of items){const wrap=document.createElement("div");wrap.className="field";const label=document.createElement("label");label.htmlFor=item;label.textContent=item+" (0–100)";
  const input=document.createElement("input");input.id=item;input.type="number";input.min="0";input.max="100";input.step="any";input.inputMode="decimal";input.placeholder="Sem dado";
@@ -35,7 +35,7 @@ document.querySelector("#calculate").addEventListener("click",()=>{
  const calculated=calculateICEH(values);
  if(calculated.status==="BLOCKED"){result.textContent="CÁLCULO BLOQUEADO — "+calculated.errors.map(e=>e.component+" ("+e.message+")").join("; ");latest=null;return}
  latest={values,calculated};
- result.textContent="SIMULAÇÃO NÃO OFICIAL · R = "+calculated.R.toFixed(2)+" · F = "+calculated.F.toFixed(2)+" · ICEH = "+calculated.score.toFixed(2)+" / 100. Cálculo matemático válido; definições e evidências dos componentes ainda não estão aprovadas.";
+ result.textContent="CALCULADORA DA MALDADE HUMANA — SIMULAÇÃO NÃO OFICIAL · R = "+calculated.R.toFixed(2)+" · F = "+calculated.F.toFixed(2)+" · ICEH = "+calculated.score.toFixed(2)+" / 100. Cálculo matemático válido; não é um veredito moral nem uma atribuição automática de intenção. Definições e evidências dos componentes ainda não estão aprovadas.";
 });
 document.querySelector("#save").addEventListener("click",()=>{
  if(!latest){result.textContent="Calcule uma simulação completa antes de salvar.";return}
