@@ -5,6 +5,7 @@ import {
   validateInputs,
   normalizeEvidence,
   summarizeEvidence,
+  SOURCE_TYPES,
   ALL_COMPONENTS
 } from "../calculator-core.js";
 
@@ -70,9 +71,10 @@ test("calculator never declares an official result", () => {
 
 test("evidence is kept separate from numeric components and normalized", () => {
   const evidence = normalizeEvidence({
-    R1: { source: "  Banco Central  ", period: " 2024 ", method: "  Série ajustada " }
+    R1: { source: "  Banco Central  ", sourceType: SOURCE_TYPES.OFFICIAL_STATEMENT, period: " 2024 ", method: "  Série ajustada " }
   });
   assert.equal(evidence.R1.source, "Banco Central");
+  assert.equal(evidence.R1.sourceType, SOURCE_TYPES.OFFICIAL_STATEMENT);
   assert.equal(evidence.R1.period, "2024");
   assert.equal(evidence.R1.method, "Série ajustada");
   assert.equal(evidence.R2.source, "");
@@ -89,12 +91,14 @@ test("evidence fields have defensive length limits", () => {
 
 test("evidence summary distinguishes source presence from complete documentation", () => {
   const summary = summarizeEvidence({
-    R1: { source: "Fonte", period: "2024", method: "Média anual" },
-    R2: { source: "Outra fonte", period: "", method: "Observação" }
+    R1: { source: "Fonte", sourceType: SOURCE_TYPES.OBSERVED_RECORD, period: "2024", method: "Média anual" },
+    R2: { source: "Outra fonte", sourceType: SOURCE_TYPES.OFFICIAL_STATEMENT, period: "", method: "Observação" }
   });
   assert.deepEqual(summary, {
     total: 11,
     withSource: 2,
+    classified: 2,
+    unclassified: 9,
     complete: 1,
     missingSource: 9,
     incomplete: 10
@@ -106,4 +110,35 @@ test("evidence metadata never changes an ICEH score", () => {
   const scoreBefore = calculateICEH(values).score;
   normalizeEvidence({ R1: { source: "Fonte", period: "2024", method: "Método" } });
   assert.equal(calculateICEH(values).score, scoreBefore);
+});
+
+
+test("legacy evidence without source classification stays readable and unclassified", () => {
+  const evidence = normalizeEvidence({
+    R1: { source: "Fonte antiga", period: "2020", method: "Método anterior" }
+  });
+  const summary = summarizeEvidence({
+    R1: { source: "Fonte antiga", period: "2020", method: "Método anterior" }
+  });
+  assert.equal(evidence.R1.sourceType, SOURCE_TYPES.UNCLASSIFIED);
+  assert.equal(summary.withSource, 1);
+  assert.equal(summary.classified, 0);
+  assert.equal(summary.complete, 0);
+});
+
+test("unknown source types are downgraded to unclassified", () => {
+  const evidence = normalizeEvidence({
+    R3: { source: "Fonte", sourceType: "TRUSTED_WITHOUT_PROOF", period: "2025", method: "Método" }
+  });
+  assert.equal(evidence.R3.sourceType, SOURCE_TYPES.UNCLASSIFIED);
+});
+
+test("source classification never alters an ICEH score", () => {
+  const values = all(62);
+  const score = calculateICEH(values).score;
+  const evidence = normalizeEvidence({
+    R1: { source: "Fonte", sourceType: SOURCE_TYPES.PROJECTION, period: "2027", method: "Projeção" }
+  });
+  assert.equal(evidence.R1.sourceType, SOURCE_TYPES.PROJECTION);
+  assert.equal(calculateICEH(values).score, score);
 });
