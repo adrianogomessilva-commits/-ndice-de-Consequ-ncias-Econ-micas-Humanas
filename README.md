@@ -26,7 +26,13 @@ Quando todos os componentes estiverem válidos:
 
 Ausência de dado não é zero. Não há redistribuição de pesos. O cálculo oficial fica bloqueado se algum componente obrigatório estiver ausente ou inválido.
 
-## Registro de evidências por componente\n\nA interface permite registrar, separadamente para cada R1–R5 e F1–F6, a fonte ou referência, o período observado e a unidade, transformação e limitações do dado. Esses campos acompanham a simulação salva e a exportação local. O preenchimento é informativo: a aplicação não verifica automaticamente se uma fonte é autêntica, suficiente ou independente. Metadados de evidência não alteram o valor numérico nem substituem a validação metodológica.\n\nAlterar qualquer valor ou referência depois do cálculo invalida a simulação preparada para salvar; é necessário recalcular para evitar gravar resultado desatualizado. Se o histórico local estiver ilegível, a aplicação evita sobrescrevê-lo e oferece exportar o conteúdo bruto disponível.\n\n## Reconstrução em andamento
+## Registro de evidências por componente
+
+A interface permite registrar, separadamente para cada R1–R5 e F1–F6, a fonte ou referência, o período observado e a unidade, transformação e limitações do dado. Esses campos acompanham a simulação salva e a exportação local. O preenchimento é informativo: a aplicação não verifica automaticamente se uma fonte é autêntica, suficiente ou independente. Metadados de evidência não alteram o valor numérico nem substituem a validação metodológica.
+
+Alterar qualquer valor ou referência depois do cálculo invalida a simulação preparada para salvar; é necessário recalcular para evitar gravar resultado desatualizado. Se o histórico local estiver ilegível, a aplicação evita sobrescrevê-lo e oferece exportar o conteúdo bruto disponível.
+
+## Reconstrução em andamento
 
 O projeto não ficará paralisado pela ausência de arquivos antigos. O material existente será preservado e as partes ausentes serão reconstruídas em versões identificadas, seguindo os objetivos originais e os princípios de evidência e rastreabilidade.
 
