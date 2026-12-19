@@ -30,7 +30,7 @@ Ausência de dado não é zero. Não há redistribuição de pesos. O cálculo o
 
 ## Registro de evidências por componente
 
-A interface permite registrar, separadamente para cada R1–R5 e F1–F6, a fonte ou referência, o período observado e a unidade, transformação e limitações do dado. Esses campos acompanham a simulação salva e a exportação local. O preenchimento é informativo: a aplicação não verifica automaticamente se uma fonte é autêntica, suficiente ou independente. Metadados de evidência não alteram o valor numérico nem substituem a validação metodológica.
+A interface permite registrar, separadamente para cada R1–R5 e F1–F6, a fonte ou referência, sua classificação (fato/registro documentado, declaração oficial, informação independente, estimativa independente, hipótese ou projeção), o período observado e a unidade, transformação e limitações do dado. Esses campos acompanham a simulação salva e a exportação local. O preenchimento é informativo: a aplicação não verifica automaticamente se uma fonte é autêntica, suficiente ou independente. Registros antigos sem classificação são preservados e identificados como não classificados; não são reclassificados por inferência. Metadados de evidência não alteram o valor numérico nem substituem a validação metodológica.
 
 Alterar qualquer valor ou referência depois do cálculo invalida a simulação preparada para salvar; é necessário recalcular para evitar gravar resultado desatualizado. Se o histórico local estiver ilegível, a aplicação evita sobrescrevê-lo e oferece exportar o conteúdo bruto disponível.
 
