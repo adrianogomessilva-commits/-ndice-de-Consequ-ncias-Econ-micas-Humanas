@@ -29,6 +29,12 @@ test("whitespace-only strings are missing, not zero",()=>{
  assert.equal(r.valid,false);
  assert.ok(r.errors.some(e=>e.component==="F2"&&e.code==="MISSING"));
 });
+test("booleans and objects are not coerced into numeric ICEH values",()=>{
+ const x=all(50); x.R2=true; x.F4=[]; const r=validateInputs(x);
+ assert.equal(r.valid,false);
+ assert.ok(r.errors.some(e=>e.component==="R2"&&e.code==="NOT_NUMERIC"));
+ assert.ok(r.errors.some(e=>e.component==="F4"&&e.code==="NOT_NUMERIC"));
+});
 test("calculator never declares official result",()=>{
  assert.equal(calculateICEH(all(25)).official,false);
 });
