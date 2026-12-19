@@ -50,7 +50,7 @@ for (const [group, ...items] of GROUPS) {
   const section = document.createElement("section");
   section.className = "group";
   const heading = document.createElement("h3");
-  heading.textContent = group === "R" ? "Consequências na economia real — R1 a R5" : "Repercussões financeiras — F1 a F6";
+  heading.textContent = group === "R" ? "Dimensão R — R1 a R5 (definições em reconstrução)" : "Dimensão F — F1 a F6 (definições em reconstrução)";
   section.append(heading);
 
   const fields = document.createElement("div");
