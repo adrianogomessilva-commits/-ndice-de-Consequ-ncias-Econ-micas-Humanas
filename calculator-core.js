@@ -13,6 +13,17 @@ export const WEIGHTS = Object.freeze({
   F: Object.freeze({ each: 1/12, total: 0.50 })
 });
 
+export const SOURCE_TYPES = Object.freeze({
+  OBSERVED_RECORD: "OBSERVED_RECORD",
+  OFFICIAL_STATEMENT: "OFFICIAL_STATEMENT",
+  INDEPENDENT_INFORMATION: "INDEPENDENT_INFORMATION",
+  INDEPENDENT_ESTIMATE: "INDEPENDENT_ESTIMATE",
+  HYPOTHESIS: "HYPOTHESIS",
+  PROJECTION: "PROJECTION",
+  UNCLASSIFIED: "UNCLASSIFIED"
+});
+const VALID_SOURCE_TYPES = new Set(Object.values(SOURCE_TYPES));
+
 export function validateInputs(input) {
   const errors = [];
   const values = {};
@@ -49,6 +60,7 @@ export function normalizeEvidence(input) {
     const entry = input?.[key] ?? {};
     return [key, Object.freeze({
       source: clean(entry.source, 1000),
+      sourceType: VALID_SOURCE_TYPES.has(entry.sourceType) ? entry.sourceType : SOURCE_TYPES.UNCLASSIFIED,
       period: clean(entry.period, 120),
       method: clean(entry.method, 2000)
     })];
@@ -58,14 +70,18 @@ export function normalizeEvidence(input) {
 export function summarizeEvidence(input) {
   const evidence = normalizeEvidence(input);
   const withSource = ALL_COMPONENTS.filter(key => evidence[key].source.length > 0).length;
+  const classified = ALL_COMPONENTS.filter(key => evidence[key].sourceType !== SOURCE_TYPES.UNCLASSIFIED).length;
   const complete = ALL_COMPONENTS.filter(key =>
     evidence[key].source.length > 0 &&
+    evidence[key].sourceType !== SOURCE_TYPES.UNCLASSIFIED &&
     evidence[key].period.length > 0 &&
     evidence[key].method.length > 0
   ).length;
   return {
     total: ALL_COMPONENTS.length,
     withSource,
+    classified,
+    unclassified: ALL_COMPONENTS.length - classified,
     complete,
     missingSource: ALL_COMPONENTS.length - withSource,
     incomplete: ALL_COMPONENTS.length - complete
