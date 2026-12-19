@@ -1,4 +1,4 @@
-# ICEH — Índice de Consequências Econômicas Humanas
+# ICEH — Calculadora da Maldade Humana | Índice de Consequências Econômicas Humanas
 
 Projeto de pesquisa e sistema integrado de análise das consequências econômicas e humanas de crises, conflitos, desastres, políticas e choques sistêmicos.
 
@@ -9,7 +9,7 @@ Projeto de pesquisa e sistema integrado de análise das consequências econômic
 
 ## Objetivo
 
-Construir um índice rastreável para analisar consequências humanas e econômicas em diferentes eventos, populações, países e horizontes temporais. O ICEH não é um julgamento moral de indivíduos nem um índice direcionado contra uma pessoa.
+Construir a **Calculadora da Maldade Humana — ICEH**, um índice rastreável para analisar consequências econômicas e humanas de atos, crises, conflitos, decisões e acontecimentos em diferentes populações, países e horizontes temporais. O nome expressa o objeto de estudo — consequências da maldade humana —, mas o cálculo não presume intenção, não sentencia culpa moral e não é um índice direcionado contra uma pessoa. Atribuição de responsabilidade exige evidência separada e suficiente.
 
 ## Base matemática preservada
 
