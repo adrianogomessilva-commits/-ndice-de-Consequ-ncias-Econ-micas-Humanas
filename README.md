@@ -17,7 +17,7 @@ Construir a **Calculadora da Maldade Humana — ICEH**, um índice rastreável p
 
 - R reúne R1–R5; cada componente representa 10% do ICEH.
 - F reúne F1–F6; cada componente representa 1/12 do ICEH.
-- Escala de componentes: 0–100, conforme definição e normalização próprias.
+- Escala de componentes: 0–100, conforme definição e normalização próprias.\n\nOs rótulos R e F são preservados como estrutura matemática. Seus significados históricos, indicadores específicos, limites e normalizações não devem ser presumidos; permanecem sujeitos à recuperação documental e validação.
 
 Quando todos os componentes estiverem válidos:
 
