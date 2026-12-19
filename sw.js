@@ -1,5 +1,5 @@
 // Incrementar a versão do cache quando os arquivos essenciais da aplicação forem alterados.
-const CACHE = "iceh-shell-v3";
+const CACHE = "iceh-shell-v4";
 const ASSETS = [
   "./",
   "./index.html",
