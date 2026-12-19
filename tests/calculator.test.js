@@ -24,6 +24,11 @@ test("empty string is missing, not zero",()=>{
  const x=all(50); x.R1=""; const r=validateInputs(x);
  assert.equal(r.valid,false); assert.equal(r.errors[0].code,"MISSING");
 });
+test("whitespace-only strings are missing, not zero",()=>{
+ const x=all(50); x.F2="   "; const r=validateInputs(x);
+ assert.equal(r.valid,false);
+ assert.ok(r.errors.some(e=>e.component==="F2"&&e.code==="MISSING"));
+});
 test("calculator never declares official result",()=>{
  assert.equal(calculateICEH(all(25)).official,false);
 });
