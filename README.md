@@ -48,3 +48,15 @@ Cada informação terá um estado: **recuperado**, **reconstruído — proposta*
 ## Transparência
 
 Este repositório é público. Não incluir dados pessoais, credenciais, tokens, documentos privados ou informações protegidas. Nenhum resultado será chamado de oficial antes da validação metodológica e matemática.
+
+
+## Aplicativo Android
+
+O ICEH já possui uma aplicação web instalável (PWA). Esta configuração acrescenta um caminho de empacotamento Android usando Capacitor 8, mantendo os arquivos-fonte web na raiz do repositório.
+
+- Configuração: `capacitor.config.json`.
+- Preparação da cópia local para o aplicativo: `scripts/prepare-android-web.sh`.
+- Compilação automatizada: `.github/workflows/android.yml`.
+- Artefato esperado do workflow: `ICEH-Android-debug`.
+
+O primeiro APK será de depuração, sem assinatura de distribuição e sem publicação na Google Play. Ele só deverá ser considerado disponível depois que o workflow terminar com sucesso e o aplicativo for instalado e verificado em um aparelho Android.
