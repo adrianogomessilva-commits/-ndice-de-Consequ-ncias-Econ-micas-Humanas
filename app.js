@@ -8,7 +8,7 @@ for(const [group,...items] of GROUPS){
  const fields=document.createElement("div");fields.className="fields";
  for(const item of items){const wrap=document.createElement("div");wrap.className="field";const label=document.createElement("label");label.htmlFor=item;label.textContent=item+" (0–100)";
  const input=document.createElement("input");input.id=item;input.type="number";input.min="0";input.max="100";input.step="any";input.inputMode="decimal";input.placeholder="Sem dado";
- input.addEventListener("input",()=>{input.setAttribute("aria-invalid",String(input.value!==""&&(!Number.isFinite(Number(input.value))||Number(input.value)<0||Number(input.value)>100)))});
+ input.addEventListener("input",()=>{input.setAttribute("aria-invalid",String(input.value!==""&&(!Number.isFinite(Number(input.value))||Number(input.value)<0||Number(input.value)>100)));latest=null;result.textContent="Entradas alteradas. Recalcule antes de salvar a simulação."});
  wrap.append(label,input);fields.append(wrap)}
  section.append(fields);root.append(section)
 }
