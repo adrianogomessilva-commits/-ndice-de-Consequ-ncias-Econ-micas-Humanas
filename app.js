@@ -275,9 +275,12 @@ saveButton.addEventListener("click", () => {
 });
 
 document.querySelector("#clear").addEventListener("click", () => {
-  root.querySelectorAll("input, textarea, select").forEach(field => {
+  root.querySelectorAll("input, textarea").forEach(field => {
     field.value = "";
     field.removeAttribute("aria-invalid");
+  });
+  root.querySelectorAll(".evidence select").forEach(field => {
+    field.selectedIndex = 0;
   });
   caseName.value = "";
   period.selectedIndex = 0;
