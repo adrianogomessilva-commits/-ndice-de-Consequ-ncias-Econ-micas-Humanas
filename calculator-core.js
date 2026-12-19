@@ -16,13 +16,17 @@ export function validateInputs(input) {
   const values = {};
   for (const key of [...COMPONENTS.R, ...COMPONENTS.F]) {
     const raw = input?.[key];
-    if (raw === null || raw === undefined || raw === "") {
+    if (raw === null || raw === undefined || (typeof raw === "string" && raw.trim() === "")) {
       errors.push({ component:key, code:"MISSING", message:"Dado ausente; não pode ser tratado como zero." });
       continue;
     }
-    const value = typeof raw === "number" ? raw : Number(raw);
+    if (typeof raw !== "number" && typeof raw !== "string") {
+      errors.push({ component:key, code:"NOT_NUMERIC", message:"Valor deve ser um número ou texto numérico." });
+      continue;
+    }
+    const value = typeof raw === "number" ? raw : Number(raw.trim());
     if (!Number.isFinite(value)) {
-      errors.push({ component:key, code:"NOT_NUMERIC", message:"Valor não numérico." });
+      errors.push({ component:key, code:"NOT_NUMERIC", message:"Valor não numérico ou não finito." });
     } else if (value < 0 || value > 100) {
       errors.push({ component:key, code:"OUT_OF_RANGE", message:"Valor fora do intervalo 0–100." });
     } else {
