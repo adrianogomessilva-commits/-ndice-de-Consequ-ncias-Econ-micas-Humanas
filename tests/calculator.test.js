@@ -21,7 +21,7 @@ test("out-of-range and non-numeric values block",()=>{
  }
 });
 test("empty and whitespace-only strings are missing, not zero",()=>{
- for(const missing of ["","   ","\\t\\n"]) {
+ for(const missing of ["","   ","\t\n"]) {
   const x=all(50); x.R1=missing; const r=validateInputs(x);
   assert.equal(r.valid,false);
   assert.ok(r.errors.some(e=>e.component==="R1"&&e.code==="MISSING"));
