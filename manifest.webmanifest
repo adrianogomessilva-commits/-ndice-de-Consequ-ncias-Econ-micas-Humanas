@@ -1,7 +1,7 @@
 {
   "name": "Calculadora da Maldade Humana — ICEH",
   "short_name": "ICEH",
-  "description": "Aplicativo de estudo das consequências econômicas e humanas, com registro de evidências e memória de cálculo.",
+  "description": "Aplicativo de estudo das consequências econômicas e humanas, com evidências classificadas e memória de cálculo.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
