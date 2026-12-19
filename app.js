@@ -16,7 +16,16 @@ const result=document.querySelector("#result");
 const period=document.querySelector("#period");
 const caseName=document.querySelector("#case-name");
 const recordsEl=document.querySelector("#records");
-function records(){try{return JSON.parse(localStorage.getItem(STORE)||"[]")}catch{return []}}
+function records(){
+ try{
+  const parsed=JSON.parse(localStorage.getItem(STORE)||"[]");
+  return Array.isArray(parsed)?parsed.filter(x=>x&&typeof x==="object"&&typeof x.id==="string"&&typeof x.score==="number"&&Number.isFinite(x.score)):[];
+ }catch{return []}
+}
+function persistRecords(items){
+ try{localStorage.setItem(STORE,JSON.stringify(items));return true}
+ catch(error){result.textContent="Não foi possível gravar neste dispositivo. Verifique o espaço disponível e as permissões do navegador. Nenhum registro foi enviado ao servidor.";return false}
+}
 function renderRecords(){
  const all=records();recordsEl.replaceChildren();
  if(!all.length){recordsEl.textContent="Nenhuma simulação salva neste dispositivo.";return}
@@ -25,7 +34,7 @@ function renderRecords(){
   const title=document.createElement("strong");title.textContent=record.name||"Simulação sem título";
   const meta=document.createElement("p");meta.textContent=record.period+" · "+new Date(record.createdAt).toLocaleString("pt-BR")+" · ICEH "+record.score.toFixed(2)+"/100 (não oficial)";
   const del=document.createElement("button");del.className="secondary small";del.textContent="Excluir";
-  del.addEventListener("click",()=>{localStorage.setItem(STORE,JSON.stringify(records().filter(x=>x.id!==record.id)));renderRecords()});
+  del.addEventListener("click",()=>{if(persistRecords(records().filter(x=>x.id!==record.id)))renderRecords()});
   row.append(title,meta,del);recordsEl.append(row)
  }
 }
@@ -40,11 +49,16 @@ document.querySelector("#calculate").addEventListener("click",()=>{
 document.querySelector("#save").addEventListener("click",()=>{
  if(!latest){result.textContent="Calcule uma simulação completa antes de salvar.";return}
  const all=records();const item={id:crypto.randomUUID(),name:caseName.value.trim(),period:period.value,createdAt:new Date().toISOString(),score:latest.calculated.score,R:latest.calculated.R,F:latest.calculated.F,values:latest.values,official:false};
- all.push(item);localStorage.setItem(STORE,JSON.stringify(all));renderRecords();result.textContent+=" Simulação salva somente neste dispositivo.";
+ all.push(item);if(!persistRecords(all))return;renderRecords();result.textContent+=" Simulação salva somente neste dispositivo.";
 });
 document.querySelector("#clear").addEventListener("click",()=>{root.querySelectorAll("input").forEach(x=>{x.value="";x.removeAttribute("aria-invalid")});caseName.value="";latest=null;result.textContent="Resultado bloqueado: faltam dados."});
 document.querySelector("#export").addEventListener("click",()=>{
- const blob=new Blob([JSON.stringify(records(),null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="iceh-registros-locais.json";a.click();URL.revokeObjectURL(url);
+ try{
+  const blob=new Blob([JSON.stringify(records(),null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");
+  a.href=url;a.download="iceh-registros-locais.json";document.body.append(a);a.click();a.remove();
+  window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }catch(error){result.textContent="Não foi possível exportar os registros. Tente novamente ou confira as permissões do navegador."}
 });
 renderRecords();
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
