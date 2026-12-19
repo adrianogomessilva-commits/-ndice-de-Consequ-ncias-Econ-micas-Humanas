@@ -1,4 +1,4 @@
-# ICEH — Índice de Consequências Econômicas Humanas
+# ICEH — Calculadora da Maldade Humana | Índice de Consequências Econômicas Humanas
 
 Projeto de pesquisa e sistema integrado de análise das consequências econômicas e humanas de crises, conflitos, desastres, políticas e choques sistêmicos.
 
@@ -9,7 +9,7 @@ Projeto de pesquisa e sistema integrado de análise das consequências econômic
 
 ## Objetivo
 
-Construir um índice rastreável para analisar consequências humanas e econômicas em diferentes eventos, populações, países e horizontes temporais. O ICEH não é um julgamento moral de indivíduos nem um índice direcionado contra uma pessoa.
+Construir a **Calculadora da Maldade Humana — ICEH**, um índice rastreável para analisar consequências econômicas e humanas de atos, crises, conflitos, decisões e acontecimentos em diferentes populações, países e horizontes temporais. O nome expressa o objeto de estudo — consequências da maldade humana —, mas o cálculo não presume intenção, não sentencia culpa moral e não é um índice direcionado contra uma pessoa. Atribuição de responsabilidade exige evidência separada e suficiente.
 
 ## Base matemática preservada
 
@@ -26,7 +26,7 @@ Quando todos os componentes estiverem válidos:
 
 Ausência de dado não é zero. Não há redistribuição de pesos. O cálculo oficial fica bloqueado se algum componente obrigatório estiver ausente ou inválido.
 
-## Reconstrução em andamento
+## Registro de evidências por componente\n\nA interface permite registrar, separadamente para cada R1–R5 e F1–F6, a fonte ou referência, o período observado e a unidade, transformação e limitações do dado. Esses campos acompanham a simulação salva e a exportação local. O preenchimento é informativo: a aplicação não verifica automaticamente se uma fonte é autêntica, suficiente ou independente. Metadados de evidência não alteram o valor numérico nem substituem a validação metodológica.\n\nAlterar qualquer valor ou referência depois do cálculo invalida a simulação preparada para salvar; é necessário recalcular para evitar gravar resultado desatualizado. Se o histórico local estiver ilegível, a aplicação evita sobrescrevê-lo e oferece exportar o conteúdo bruto disponível.\n\n## Reconstrução em andamento
 
 O projeto não ficará paralisado pela ausência de arquivos antigos. O material existente será preservado e as partes ausentes serão reconstruídas em versões identificadas, seguindo os objetivos originais e os princípios de evidência e rastreabilidade.
 
@@ -48,15 +48,3 @@ Cada informação terá um estado: **recuperado**, **reconstruído — proposta*
 ## Transparência
 
 Este repositório é público. Não incluir dados pessoais, credenciais, tokens, documentos privados ou informações protegidas. Nenhum resultado será chamado de oficial antes da validação metodológica e matemática.
-
-
-## Aplicativo Android
-
-O ICEH já possui uma aplicação web instalável (PWA). Esta configuração acrescenta um caminho de empacotamento Android usando Capacitor 8, mantendo os arquivos-fonte web na raiz do repositório.
-
-- Configuração: `capacitor.config.json`.
-- Preparação da cópia local para o aplicativo: `scripts/prepare-android-web.sh`.
-- Compilação automatizada: `.github/workflows/android.yml`.
-- Artefato esperado do workflow: `ICEH-Android-debug`.
-
-O primeiro APK será de depuração, sem assinatura de distribuição e sem publicação na Google Play. Ele só deverá ser considerado disponível depois que o workflow terminar com sucesso e o aplicativo for instalado e verificado em um aparelho Android.
