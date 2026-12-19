@@ -16,13 +16,27 @@ test("missing component blocks; it is not converted to zero",()=>{
  assert.ok(r.errors.some(e=>e.component==="F6"&&e.code==="MISSING"));
 });
 test("out-of-range and non-numeric values block",()=>{
- for(const bad of [-0.01,100.01,"abc"]) {
+ for(const bad of [-0.01,100.01,"abc",NaN,Infinity,-Infinity]) {
   const x=all(50); x.R3=bad; assert.equal(calculateICEH(x).status,"BLOCKED");
  }
 });
-test("empty string is missing, not zero",()=>{
- const x=all(50); x.R1=""; const r=validateInputs(x);
- assert.equal(r.valid,false); assert.equal(r.errors[0].code,"MISSING");
+test("empty and whitespace-only strings are missing, not zero",()=>{
+ for(const missing of ["","   ","\\t\\n"]) {
+  const x=all(50); x.R1=missing; const r=validateInputs(x);
+  assert.equal(r.valid,false);
+  assert.ok(r.errors.some(e=>e.component==="R1"&&e.code==="MISSING"));
+ }
+});
+test("numeric strings are accepted without changing their value",()=>{
+ const x=all("12.5"); const r=calculateICEH(x);
+ assert.equal(r.status,"SIMULATION_ONLY"); assert.equal(r.score,12.5);
+});
+test("booleans and objects are not accepted as numeric measurements",()=>{
+ for(const bad of [true,false,{},[]]) {
+  const x=all(50); x.R2=bad; const r=calculateICEH(x);
+  assert.equal(r.status,"BLOCKED");
+  assert.ok(r.errors.some(e=>e.component==="R2"&&e.code==="NOT_NUMERIC"));
+ }
 });
 test("calculator never declares official result",()=>{
  assert.equal(calculateICEH(all(25)).official,false);
