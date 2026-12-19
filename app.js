@@ -14,11 +14,38 @@ function makeEvidenceFields(component) {
   const details = document.createElement("details");
   details.className = "evidence";
   const summary = document.createElement("summary");
-  summary.textContent = "Registrar fonte e memória de cálculo (opcional)";
+  summary.textContent = "Registrar fonte, classificação e memória de cálculo (opcional)";
   details.append(summary);
 
   const fields = document.createElement("div");
   fields.className = "evidence-fields";
+
+  const typeField = document.createElement("div");
+  typeField.className = "field";
+  const typeLabel = document.createElement("label");
+  typeLabel.htmlFor = "evidence-" + component + "-sourceType";
+  typeLabel.textContent = "Classificação da informação";
+  const typeSelect = document.createElement("select");
+  typeSelect.id = typeLabel.htmlFor;
+  typeSelect.name = typeLabel.htmlFor;
+  const sourceTypeOptions = [
+    ["UNCLASSIFIED", "Não classificada"],
+    ["OBSERVED_RECORD", "Fato ou registro documentado"],
+    ["OFFICIAL_STATEMENT", "Declaração oficial"],
+    ["INDEPENDENT_INFORMATION", "Informação independente"],
+    ["INDEPENDENT_ESTIMATE", "Estimativa independente"],
+    ["HYPOTHESIS", "Hipótese"],
+    ["PROJECTION", "Projeção"]
+  ];
+  for (const [value, labelText] of sourceTypeOptions) {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = labelText;
+    typeSelect.append(option);
+  }
+  typeField.append(typeLabel, typeSelect);
+  fields.append(typeField);
+
   const definitions = [
     ["source", "Fonte / referência", "Nome da publicação, instituição ou URL", 1000],
     ["period", "Período observado", "Ex.: 2024, jan–jun/2026", 120],
@@ -91,12 +118,16 @@ function invalidateCalculation() {
 root.addEventListener("input", event => {
   if (event.target.matches(".evidence input, .evidence textarea")) invalidateCalculation();
 });
+root.addEventListener("change", event => {
+  if (event.target.matches(".evidence select")) invalidateCalculation();
+});
 
 function collectEvidence() {
   const raw = {};
   for (const component of ALL_COMPONENTS) {
     raw[component] = {
       source: document.querySelector("#evidence-" + component + "-source").value,
+      sourceType: document.querySelector("#evidence-" + component + "-sourceType").value,
       period: document.querySelector("#evidence-" + component + "-period").value,
       method: document.querySelector("#evidence-" + component + "-method").value
     };
@@ -157,7 +188,8 @@ function renderRecords() {
     const evidence = summarizeEvidence(record.evidence || {});
     meta.textContent = (record.period || "Período não informado") + " · " + date +
       " · ICEH " + record.score.toFixed(2) + "/100 (não oficial)" +
-      " · fontes registradas " + evidence.withSource + "/11";
+      " · fontes " + evidence.withSource + "/11" +
+      " · classificadas " + evidence.classified + "/11";
     const del = document.createElement("button");
     del.className = "secondary small";
     del.textContent = "Excluir";
@@ -204,8 +236,9 @@ document.querySelector("#calculate").addEventListener("click", () => {
   result.textContent = "CALCULADORA DA MALDADE HUMANA — SIMULAÇÃO NÃO OFICIAL · R = " +
     calculated.R.toFixed(2) + " · F = " + calculated.F.toFixed(2) + " · ICEH = " +
     calculated.score.toFixed(2) + " / 100. Não é veredito moral nem atribuição automática de intenção. " +
-    "Rastreabilidade informada: " + evidenceSummary.withSource + "/11 fontes e " +
-    evidenceSummary.complete + "/11 fichas completas. As referências não são verificadas automaticamente; definições e evidências ainda exigem validação metodológica.";
+    "Rastreabilidade informada: " + evidenceSummary.withSource + "/11 fontes, " +
+    evidenceSummary.classified + "/11 classificadas e " + evidenceSummary.complete +
+    "/11 fichas completas. A classificação é informada pelo usuário; fontes não são verificadas automaticamente. Definições e evidências ainda exigem validação metodológica.";
 });
 
 saveButton.disabled = true;
@@ -220,7 +253,7 @@ saveButton.addEventListener("click", () => {
     return;
   }
   const item = {
-    schemaVersion: 2,
+    schemaVersion: 3,
     id: createRecordId(),
     name: caseName.value.trim(),
     period: period.value,
@@ -242,7 +275,7 @@ saveButton.addEventListener("click", () => {
 });
 
 document.querySelector("#clear").addEventListener("click", () => {
-  root.querySelectorAll("input, textarea").forEach(field => {
+  root.querySelectorAll("input, textarea, select").forEach(field => {
     field.value = "";
     field.removeAttribute("aria-invalid");
   });
