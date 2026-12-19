@@ -20,7 +20,11 @@ export function validateInputs(input) {
       errors.push({ component:key, code:"MISSING", message:"Dado ausente; não pode ser tratado como zero." });
       continue;
     }
-    const value = typeof raw === "number" ? raw : Number(raw);
+    if (typeof raw !== "number" && typeof raw !== "string") {
+      errors.push({ component:key, code:"NOT_NUMERIC", message:"Valor não numérico." });
+      continue;
+    }
+    const value = typeof raw === "number" ? raw : Number(raw.trim());
     if (!Number.isFinite(value)) {
       errors.push({ component:key, code:"NOT_NUMERIC", message:"Valor não numérico." });
     } else if (value < 0 || value > 100) {
