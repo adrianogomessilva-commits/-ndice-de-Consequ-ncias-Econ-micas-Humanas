@@ -16,7 +16,7 @@ export function validateInputs(input) {
   const values = {};
   for (const key of [...COMPONENTS.R, ...COMPONENTS.F]) {
     const raw = input?.[key];
-    if (raw === null || raw === undefined || raw === "") {
+    if (raw === null || raw === undefined || (typeof raw === "string" && raw.trim() === "")) {
       errors.push({ component:key, code:"MISSING", message:"Dado ausente; não pode ser tratado como zero." });
       continue;
     }
