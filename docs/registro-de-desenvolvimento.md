@@ -181,3 +181,18 @@
 **Limite desta etapa:** a listagem do arquivo foi confirmada, mas sua extração, abertura e conferência de abas, linhas, colunas, unidades e revisões ainda não foram concluídas. Nenhum dado foi incorporado nem pontuação foi produzida.
 
 **Integridade:** esta etapa registra verificações técnicas e proveniência documental. Não altera fórmula, pesos, definições históricas, limites U1–U11, mapeamentos U→R/F, dados ou resultados anteriores. A calculadora continua sendo instrumento de simulação não oficial até a validação dos componentes e das evidências.
+
+## ICEH-CALC-019 — Auditoria do núcleo matemático, integração metodológica e publicação
+
+**Auditoria do núcleo:** foi revisado o arquivo `calculator-core.js`. A implementação mantém R1–R5 com peso final individual de 0,10 e F1–F6 com peso final individual de 1/12, totalizando 0,50 para cada dimensão. A forma operacional implementada é compatível com a fórmula de referência, desde que todos os onze valores tenham sido validamente apurados na escala 0–100.
+
+**Testes existentes:** a suíte cobre zero medido, valor máximo, equilíbrio entre R e F, dados ausentes, entradas inválidas, texto numérico, pesos individuais, soma das contribuições e reconciliação numérica. A execução GitHub Actions `50587303837`, no commit `91e80c4f18c01f3eb1ad14f97beae8e1d94b2f76`, terminou com `success`.
+
+**Integração pendente identificada:** o cadastro de acontecimentos, o cadastro de evidências e a simulação numérica ainda são fluxos separados. A simulação recebe onze valores manuais; não existe ainda uma cadeia validada que transforme evidências vinculadas a um acontecimento em valores de R1–R5 e F1–F6. Não se deve criar essa automação antes de recuperar ou validar as definições, indicadores, unidades, limites, normalizações e regras de não sobreposição dos componentes.
+
+**Próxima prioridade técnica:** concluir as fichas metodológicas e a proveniência das séries; depois, construir uma ligação auditável entre acontecimento → evidências → indicador → transformação → componente → contribuição ao ICEH. Cada etapa deverá manter fonte, período, unidade, versão, limitações e memória de cálculo, com bloqueio quando faltar informação essencial.
+
+**Cloudflare Pages:** o projeto `iceh` está conectado ao repositório e à branch `main`. A implantação de produção associada ao commit `91e80c4f18c01f3eb1ad14f97beae8e1d94b2f76` concluiu as etapas de fila, inicialização, clonagem, build e deploy com estado `success`. URL pública: https://iceh-121.pages.dev.
+
+**Integridade:** esta auditoria não altera fórmula, pesos, definições, limites, mapeamentos históricos, dados ou resultados. A calculadora continua identificada como simulação não oficial; a ausência de definições ou evidências continua impedindo resultado oficial.
+
