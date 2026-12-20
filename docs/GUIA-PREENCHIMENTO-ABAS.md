@@ -35,7 +35,7 @@ Um registro deve delimitar **o que aconteceu** e **qual recorte está sendo estu
 | Setores e consequências | São marcadores do escopo da investigação. A seleção não comprova que o impacto ocorreu. |
 | Observações | Registre definições, divergências entre fontes, fases do acontecimento e dúvidas em aberto. |
 
-A data final pode ficar vazia quando o evento ainda estiver em curso ou quando seu encerramento não for conhecido. A validação só impede uma data final anterior à inicial.
+A data final pode ficar vazia quando o evento ainda estiver em curso ou quando seu encerramento não for conhecido. O checklist não considera a ausência da data final uma falha automática; a validação só impede uma data final anterior à inicial.
 
 ## 3. Evidências
 
@@ -81,7 +81,7 @@ Não atribua significado a R1–R5 ou F1–F6 por intuição. Não preencha os c
 
 Use o checklist para localizar lacunas de preenchimento:
 - acontecimento sem evidência vinculada;
-- período do evento sem início e fim registrados;
+- acontecimento sem data de início documentada;
 - abrangência territorial/populacional ausente;
 - evidência sem acontecimento válido;
 - fonte sem URL ou localização no documento;
