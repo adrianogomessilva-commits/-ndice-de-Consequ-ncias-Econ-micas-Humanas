@@ -20,9 +20,9 @@ export function summarizeRegistryCompleteness(events, evidence) {
     evidenceCount: safeEvidence.length,
     linkedEvidenceCount: safeEvidence.filter(item => hasText(item.eventId) && eventIds.has(String(item.eventId))).length,
     eventsWithoutEvidence: safeEvents.filter(item => !linkedEventIds.has(String(item.id))).length,
-    eventsWithoutCompletePeriod: safeEvents.filter(item => !hasText(item.start) || !hasText(item.end)).length,
+    eventsWithoutStartDate: safeEvents.filter(item => !hasText(item.start)).length,
     eventsWithoutGeography: safeEvents.filter(item =>
-      !hasText(item.country) && !hasText(item.geography) && !hasText(item.geographyDetail)
+      !hasText(item.country) && !hasText(item.geography) && !hasText(item.geographyDetail) && !hasText(item.population)
     ).length,
     evidenceUnlinked: safeEvidence.filter(item => !hasText(item.eventId) || !eventIds.has(String(item.eventId))).length,
     evidenceWithoutLocator: safeEvidence.filter(item => !hasText(item.url) && !hasText(item.locator)).length,
