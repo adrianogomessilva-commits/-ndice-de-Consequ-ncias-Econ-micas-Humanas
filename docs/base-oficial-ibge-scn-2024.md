@@ -36,3 +36,12 @@ Essa relação é um roteiro de conferência documental, não autorização para
 ## Limite metodológico
 
 A localização da fonte não significa que os dados tenham sido extraídos, validados ou incorporados ao cálculo. Não foram atribuídos valores, limites ou pontuações nesta etapa. A fórmula ICEH, os pesos e os componentes permanecem inalterados.
+
+
+## Verificação complementar da publicação e controle de versão
+
+Em nova consulta à página oficial do IBGE, foi confirmada a publicação **Sistema de Contas Nacionais: Brasil — 2024**, com Tabelas Sinóticas para o período de 2000 a 2024. A página identifica a Tabela 5 pelo título acima e informa que o IBGE adota política de revisão dos dados divulgados. O índice oficial das tabelas também lista a Tabela 5 para 2000–2024.
+
+**Atenção à comparabilidade:** esta publicação está identificada como referência 2010. O IBGE também documenta o processo de implantação da nova série do SCN com ano-base 2021. Portanto, qualquer série extraída desta publicação deverá guardar explicitamente a edição, a referência metodológica e a data de extração; eventual série futura com base 2021 não poderá ser concatenada automaticamente com a série de referência 2010 sem estudo de compatibilidade e retropolação.
+
+**Estado de obtenção:** os diretórios oficiais XLS e ODS foram localizados, inclusive o arquivo `tab05.ods` no diretório sinótico. A tentativa de obter o binário diretamente pelo ambiente de execução desta sessão não foi concluída. Nenhum valor foi extraído, conferido ou incorporado. A etapa continua pendente até a abertura efetiva do arquivo.
