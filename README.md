@@ -26,7 +26,13 @@ Quando todos os componentes estiverem válidos:
 
 Ausência de dado não é zero. Não há redistribuição de pesos. O cálculo oficial fica bloqueado se algum componente obrigatório estiver ausente ou inválido.
 
-## Edição de registros\n\nAcontecimentos e evidências podem ser editados nos formulários locais. A edição preserva o identificador original e a data de criação, registra a data de atualização e mantém os vínculos entre evidências e acontecimentos. A edição não valida automaticamente o conteúdo.\n\n## Experiência do usuário
+## Edição de registros\n\nAcontecimentos e evidências podem ser editados nos formulários locais. A edição preserva o identificador original e a data de criação, registra a data de atualização e mantém os vínculos entre evidências e acontecimentos. A edição não valida automaticamente o conteúdo.\n\n## Estrutura de investigação em cinco eixos
+
+A investigação de cada acontecimento será organizada em cinco eixos: (1) causa e responsabilidade; (2) duração do acontecimento; (3) tempo de recuperação; (4) duração e persistência das consequências; e (5) custo efetivo dos prejuízos. A abrangência geográfica e os impactos humanos, econômicos, sociais e ambientais serão registrados transversalmente. Esta estrutura orienta a investigação; não altera a fórmula, os pesos ou as definições dos componentes do ICEH.
+
+- [Estrutura de investigação em cinco eixos](docs/estrutura-investigacao-cinco-eixos.md)
+
+## Experiência do usuário
 
 A entrada principal do sistema é orientada ao acontecimento e usa linguagem cotidiana. A pessoa informa o que ocorreu, onde, quando e o que deseja compreender; não precisa conhecer códigos, parâmetros ou fórmulas. A área de pesquisa e cálculo fica separada em uma seção técnica. O registro inicial não gera pontuação: conclusões só serão exibidas quando houver evidências suficientes e metodologia validada.
 

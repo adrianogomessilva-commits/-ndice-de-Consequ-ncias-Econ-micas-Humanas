@@ -37,3 +37,14 @@
 **Persistência:** o novo formulário grava no mesmo cadastro local de acontecimentos, com identificação da origem simplificada; registros existentes são preservados.
 **Integridade:** iniciar uma análise não produz pontuação nem conclusão automática. O sistema informa que fontes, evidências e validação ainda são necessárias. Nenhuma fórmula, peso ou definição metodológica foi alterada.
 \n\n## ICEH-CALC-005 — Edição segura de acontecimentos e evidências\n\n**Estado:** implementado no código; aguardando testes e publicação.\n**Acontecimentos:** edição dos campos existentes sem criar novo registro, preservando ID, data de criação e evidências vinculadas.\n**Evidências:** edição de todos os campos, preservando ID, vínculo, data de criação e estado de validação.\n**Controle:** ações de editar e cancelar edição; validações existentes de datas e URL HTTP/HTTPS mantidas.\n**Rastreabilidade:** atualização registrada em `updatedAt`; nenhuma edição altera automaticamente o status para validado.\n**Integridade:** dados existentes e estrutura de armazenamento preservados; sem alterações na fórmula ou nos pesos do ICEH.\n
+
+## ICEH-CALC-006 — Estrutura de investigação em cinco eixos
+
+**Estado:** estrutura conceitual documentada; proposta de organização da investigação, não implementação de cálculo automático.
+**Eixos:** (1) causa e responsabilidade; (2) duração do acontecimento; (3) tempo de recuperação; (4) duração/persistência das consequências; (5) custo efetivo dos prejuízos.
+**Dimensões transversais:** abrangência geográfica, população atingida, mortes, feridos, deslocamentos, infraestrutura, ambiente, setores econômicos e efeitos internacionais.
+**Causalidade:** separar fenômeno natural, falha técnica/humana, negligência, imprudência, falha de planejamento, ação deliberada e causas combinadas. A classificação depende de evidências; intenção e responsabilidade não são presumidas.
+**Temporalidade:** registrar separadamente o intervalo do evento, o período de recuperação e o período de persistência dos efeitos. Se os efeitos continuarem, registrar como consequência em curso, com data de referência.
+**Custos:** distinguir danos diretos a ativos, perdas indiretas de fluxos econômicos, efeitos macroeconômicos, gastos de resposta e necessidades de recuperação/reconstrução. Não somar categorias sobrepostas nem confundir custo estimado, gasto realizado, financiamento e necessidade futura.
+**Referência metodológica externa:** a estrutura dialoga com a abordagem DaLA/PDNA utilizada em avaliações de danos, perdas e necessidades de recuperação, sem copiar seus resultados ou substituir a metodologia própria do ICEH.
+**Integridade:** nenhuma alteração na fórmula ICEH = 0,5 × R + 0,5 × F, nos pesos, nos componentes, nas séries históricas ou nos critérios de bloqueio de resultado oficial.
