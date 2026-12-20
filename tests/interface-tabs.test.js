@@ -56,5 +56,5 @@ test("o módulo de checklist faz parte do cache offline", () => {
 test("as abas técnicas continuam bloqueando a pontuação oficial na orientação", () => {
   assert.match(html, /Não preencha R1–R5 com notas subjetivas/);
   assert.match(html, /Não distribua pesos adicionais nem invente limites/);
-  assert.match(html, /SIMULAÇÃO NÃO OFICIAL/);
+  assert.match(app, /SIMULAÇÃO NÃO OFICIAL/);
 });
