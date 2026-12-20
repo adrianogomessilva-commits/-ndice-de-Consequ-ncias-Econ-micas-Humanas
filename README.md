@@ -102,3 +102,8 @@ A referência oficial identificada para a conferência das séries macroeconômi
 ## Relação com a Quinta Revolução Industrial GENIALIDADE
 
 O ICEH poderá, em uma investigação futura e delimitada, contribuir para estudar consequências humanas e econômicas de mudanças tecnológicas ou produtivas. Isso dependerá de perguntas específicas, fontes adequadas, método definido e evidência suficiente. O ICEH permanece uma pesquisa independente; sua fórmula e seus componentes não foram convertidos em medida oficial da Quinta Revolução Industrial, e não existe integração técnica neste momento.
+
+
+## Referência — Quinta Revolução Industrial GENIALIDADE
+
+Este projeto mantém sua finalidade e seu histórico próprios. Sua possível contribuição ao programa industrial deve seguir o escopo e os limites descritos no mapa de integração. Referência do programa: https://github.com/adrianogomessilva-commits/QUINTA-REVOLUCAO-INDUSTRIAL. A existência desta referência não significa integração técnica, transferência de código ou validação de funcionalidades.
