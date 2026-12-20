@@ -30,3 +30,17 @@
 .registry-record p{grid-column:1/-1;overflow-wrap:anywhere}
 .registry-record a{grid-column:1/-1;font-size:13px}
 @media(max-width:520px){.registry-form{padding:11px}.registry-record{grid-template-columns:1fr auto}}
+
+/* Experiência pública simplificada */
+.guided{border-color:#75613a;padding:22px}
+.guided>p:not(.eyebrow){color:var(--muted)}
+.guided-form{display:grid;gap:14px;margin:18px 0}
+.guided-form input,.guided-form select,.guided-form textarea{width:100%;min-width:0;background:#0b151b;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit}
+.guided-form input:focus,.guided-form select:focus,.guided-form textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.guided-feedback{padding:13px;border-radius:10px;background:#0f1920;border:1px solid var(--line);font-size:14px}
+.guided-note{font-size:13px}
+.guided-status{font-size:11px;color:var(--gold);grid-column:1/-1}
+.technical-area{margin:24px 0;border:1px solid var(--line);border-radius:14px;padding:14px;background:#0d171e}
+.technical-area>summary{cursor:pointer;color:var(--gold);font-weight:750;padding:5px}
+.technical-area>summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.technical-area>.muted{font-size:13px}

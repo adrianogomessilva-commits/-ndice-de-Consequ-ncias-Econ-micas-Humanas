@@ -26,3 +26,13 @@
 **Exportação:** pacote JSON versionado com simulações, acontecimentos e evidências.  
 **Validações:** campos essenciais, intervalo de datas e protocolo HTTP/HTTPS.  
 **Limites:** sem sincronização em nuvem ou validação automática de fontes. Dados podem ser perdidos se o armazenamento do aplicativo for apagado; recomenda-se exportar backups.
+
+
+## ICEH-CALC-004 — Entrada simples orientada ao acontecimento
+
+**Estado:** implementado no código; aguardando CI e publicação.
+**Princípio de produto:** complexidade metodológica interna; experiência pública simples, em linguagem cotidiana.
+**Fluxo principal:** a pessoa informa o acontecimento, local, período e o que deseja compreender, sem preencher códigos, parâmetros ou notas numéricas.
+**Separação de áreas:** ferramentas de pesquisa, evidências, componentes, fórmula e simulação passam a ficar dentro de uma área técnica recolhida por padrão.
+**Persistência:** o novo formulário grava no mesmo cadastro local de acontecimentos, com identificação da origem simplificada; registros existentes são preservados.
+**Integridade:** iniciar uma análise não produz pontuação nem conclusão automática. O sistema informa que fontes, evidências e validação ainda são necessárias. Nenhuma fórmula, peso ou definição metodológica foi alterada.

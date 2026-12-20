@@ -26,6 +26,10 @@ Quando todos os componentes estiverem válidos:
 
 Ausência de dado não é zero. Não há redistribuição de pesos. O cálculo oficial fica bloqueado se algum componente obrigatório estiver ausente ou inválido.
 
+## Experiência do usuário
+
+A entrada principal do sistema é orientada ao acontecimento e usa linguagem cotidiana. A pessoa informa o que ocorreu, onde, quando e o que deseja compreender; não precisa conhecer códigos, parâmetros ou fórmulas. A área de pesquisa e cálculo fica separada em uma seção técnica. O registro inicial não gera pontuação: conclusões só serão exibidas quando houver evidências suficientes e metodologia validada.
+
 ## Calculadora — estado atual
 
 O painel também ganhou abas informativas para Visão geral, Acontecimento, Evidências, Dimensão R, Dimensão F, Conferência e Metodologia. Cada uma explica seu propósito e registra as pendências sem inventar definições históricas. As abas Acontecimento e Evidências aceitam cadastros locais com vínculo entre registros e exportação conjunta em backup JSON. Esses cadastros não validam automaticamente fontes ou componentes. A interface apresenta um indicador de preenchimento dos 11 componentes e separa valores válidos, campos ausentes e entradas inválidas. Esse indicador é apenas uma verificação de entrada: não substitui evidência, ficha metodológica ou validação de componente. Mesmo com 11 valores numéricos, o resultado continua identificado como simulação não oficial.

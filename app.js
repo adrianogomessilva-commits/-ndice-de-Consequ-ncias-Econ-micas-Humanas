@@ -110,4 +110,28 @@ byId("event-form").addEventListener("submit",e=>{e.preventDefault();const name=v
 byId("evidence-form").addEventListener("submit",e=>{e.preventDefault();if(["evidence-event","evidence-type","evidence-title","evidence-source"].some(id=>!val(id))){result.textContent="Preencha acontecimento, tipo, título e fonte.";return}const url=val("evidence-url");if(url){try{const u=new URL(url);if(!["http:","https:"].includes(u.protocol))throw Error()}catch{result.textContent="Informe uma URL HTTP ou HTTPS válida.";byId("evidence-url").focus();return}}const item={id:newId(),eventId:val("evidence-event"),type:val("evidence-type"),title:val("evidence-title"),source:val("evidence-source"),url,value:val("evidence-value"),unit:val("evidence-unit"),period:val("evidence-period"),scope:val("evidence-scope"),published:val("evidence-published"),consulted:val("evidence-consulted"),method:val("evidence-method"),limits:val("evidence-limits"),createdAt:new Date().toISOString(),status:"REGISTRO_NAO_VALIDADO"};if(writeLocalList(EVIDENCE_STORE,[...readLocalList(EVIDENCE_STORE),item])){byId("evidence-form").reset();renderEvidenceRecords();result.textContent="Evidência registrada localmente; fonte e conteúdo ainda precisam de conferência."}});
 renderEventRecords();renderEvidenceRecords();
 
+byId("guided-form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=val("guided-name");if(!name)return;
+ const periodText=val("guided-period");
+ const item={id:newId(),name,category:val("guided-kind"),country:val("guided-place"),unit:"Não especificada",start:"",end:"",horizon:"",notes:[periodText&&("Período informado: "+periodText),val("guided-description")].filter(Boolean).join("\n"),createdAt:new Date().toISOString(),status:"REGISTRO_NAO_VALIDADO",origin:"FLUXO_SIMPLIFICADO"};
+ if(writeLocalList(EVENT_STORE,[...readLocalList(EVENT_STORE),item])){
+  byId("guided-form").reset();
+  byId("guided-feedback").textContent="Acontecimento registrado neste dispositivo. Próxima etapa: reunir fontes e informações sobre as consequências. Ainda não há pontuação nem conclusão validada.";
+  renderEventRecords();renderGuidedRecords();
+ }
+});
+function renderGuidedRecords(){
+ const target=byId("guided-records");target.replaceChildren();
+ const items=readLocalList(EVENT_STORE).slice().reverse();
+ if(!items.length){target.append(node("p","Nenhuma análise iniciada ainda."));return}
+ for(const item of items){
+  const card=document.createElement("article");card.className="record guided-record";
+  card.append(node("strong",item.name),node("p",[item.country,item.category,item.notes?.split("\n")[0]].filter(Boolean).join(" · ")||"Aguardando detalhamento"));
+  card.append(node("span","Estudo iniciado · evidências ainda não validadas","guided-status"));target.append(card);
+ }
+}
+renderGuidedRecords();
+
+
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));

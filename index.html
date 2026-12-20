@@ -11,7 +11,27 @@
 <main>
 <section class="hero"><p class="eyebrow">PAINEL DE PESQUISA</p><h1>Consequências humanas e econômicas, com rastreabilidade.</h1><p>A base do ICEH está sendo reconstruída e ampliada. O material existente é preservado; definições e parâmetros ausentes serão refeitos com rastreabilidade.</p></section>
 <section class="notice"><strong>Estado metodológico</strong><p>O projeto está em reconstrução ativa. O que foi recuperado será identificado como tal; o que for refeito será marcado como proposta até validação. Campos vazios permanecem ausentes — nunca são tratados como zero.</p></section>
-<nav class="tab-nav" role="tablist" aria-label="Seções informativas do ICEH">
+<section class="guided panel" aria-labelledby="guided-title">
+<p class="eyebrow">ANÁLISE EM LINGUAGEM SIMPLES</p>
+<h2 id="guided-title">O que aconteceu?</h2>
+<p>Conte ao ICEH qual acontecimento você quer analisar. Não é necessário conhecer fórmulas, códigos ou parâmetros.</p>
+<form id="guided-form" class="guided-form">
+<div class="field"><label for="guided-name">Qual acontecimento? *</label><input id="guided-name" required maxlength="180" placeholder="Ex.: Crise econômica de 1929"></div>
+<div class="fields">
+<div class="field"><label for="guided-place">Onde aconteceu?</label><input id="guided-place" maxlength="120" placeholder="País ou região"></div>
+<div class="field"><label for="guided-period">Quando aconteceu?</label><input id="guided-period" maxlength="100" placeholder="Ano ou período"></div>
+<div class="field"><label for="guided-kind">Que tipo de acontecimento?</label><select id="guided-kind"><option value="">Ainda não sei</option><option>Crise econômica</option><option>Conflito ou guerra</option><option>Pandemia ou saúde pública</option><option>Desastre ou evento climático</option><option>Política pública</option><option>Choque de mercado</option><option>Infraestrutura ou abastecimento</option><option>Outro</option></select></div>
+</div>
+<div class="field"><label for="guided-description">O que você quer entender sobre esse acontecimento?</label><textarea id="guided-description" rows="3" maxlength="3000" placeholder="Descreva com suas palavras. Ex.: impactos sobre empregos, renda, empresas e população."></textarea></div>
+<div class="actions"><button type="submit">Registrar acontecimento</button></div>
+</form>
+<div id="guided-feedback" class="guided-feedback" role="status" aria-live="polite">Depois do registro, o ICEH organiza a pesquisa de consequências e evidencia o que já pode ou ainda não pode concluir.</div>
+<h3>Suas análises neste dispositivo</h3><div id="guided-records" class="records"></div>
+<p class="guided-note">O registro inicia o estudo; não é ainda um resultado calculado. O ICEH só apresentará conclusões quando houver dados e evidências suficientes.</p>
+</section>
+<details class="technical-area"><summary>Área técnica e de pesquisa — equipe responsável</summary>
+<p class="muted">Fórmulas, parâmetros, registros documentais, conferência metodológica e simulações. Esta área não é necessária para quem deseja apenas iniciar uma análise.</p>
+<nav class="tab-nav" role="tablist" aria-label="Ferramentas técnicas do ICEH">
 <button class="tab-button active" role="tab" aria-selected="true" aria-controls="tab-overview" data-tab="overview">Visão geral</button>
 <button class="tab-button" role="tab" aria-selected="false" aria-controls="tab-event" data-tab="event" tabindex="-1">Acontecimento</button>
 <button class="tab-button" role="tab" aria-selected="false" aria-controls="tab-evidence" data-tab="evidence" tabindex="-1">Evidências</button>
@@ -33,6 +53,7 @@
 </section>
 <section class="panel"><div class="section-head"><div><p class="eyebrow">HISTÓRICO LOCAL</p><h2>Simulações salvas</h2></div><button id="export" class="secondary small">Exportar dados</button></div><p class="muted">Os registros ficam neste dispositivo e não são enviados a um servidor. Faça exportações periódicas para guardar uma cópia.</p><div id="records" class="records"></div></section><section class="panel"><p class="eyebrow">ESTRUTURA</p><h2>Fórmula de referência</h2><div class="formula">ICEH = 0,5 × R + 0,5 × F</div><p class="muted">R reúne R1–R5; F reúne F1–F6. Pesos registrados: 10% para cada R e 1/12 para cada F no índice final.</p></section>
 <section class="panel"><p class="eyebrow">RECONSTRUÇÃO DO PROJETO</p><h2>Rastreabilidade antes de publicar resultados</h2><ul><li>Reconstruir as fichas dos onze componentes com base nos objetivos originais.</li><li>Documentar indicadores, limites, fontes, normalização e validação.</li><li>Reconstruir séries e estudos de caso com fontes, unidades e períodos.</li><li>Validar a calculadora e o painel antes de liberar resultados oficiais.</li></ul><a href="https://github.com/adrianogomessilva-commits/-ndice-de-Consequ-ncias-Econ-micas-Humanas">Abrir repositório público no GitHub ↗</a></section>
-</main><footer>ICEH · Projeto de Adriano Gomes da Silva · Reconstrução metodológica em andamento</footer>
+</main></details>
+<footer>ICEH · Projeto de Adriano Gomes da Silva · Reconstrução metodológica em andamento</footer>
 <script type="module" src="./app.js"></script>
 </body></html>
