@@ -41,3 +41,20 @@ test("booleans and objects are not accepted as numeric measurements",()=>{
 test("calculator never declares official result",()=>{
  assert.equal(calculateICEH(all(25)).official,false);
 });
+
+import { summarizeInputProgress } from "../calculator-core.js";
+test("progress distinguishes valid, missing and invalid inputs",()=>{
+ const x=all(50); delete x.F6; x.R2="abc";
+ const p=summarizeInputProgress(x);
+ assert.equal(p.total,11);
+ assert.equal(p.valid,9);
+ assert.deepEqual(p.missing,["F6"]);
+ assert.deepEqual(p.invalid,["R2"]);
+ assert.equal(p.ready,false);
+});
+test("progress treats zero as a supplied valid value",()=>{
+ const p=summarizeInputProgress(all(0));
+ assert.equal(p.valid,11);
+ assert.equal(p.supplied,11);
+ assert.equal(p.ready,true);
+});

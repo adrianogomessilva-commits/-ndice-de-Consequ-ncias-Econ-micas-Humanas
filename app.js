@@ -1,4 +1,4 @@
-import { calculateICEH } from "./calculator-core.js";
+import { calculateICEH, summarizeInputProgress } from "./calculator-core.js";
 const GROUPS=[["R","R1","R2","R3","R4","R5"],["F","F1","F2","F3","F4","F5","F6"]];
 const STORE="iceh-local-records-v1";
 const root=document.querySelector("#groups");
@@ -8,11 +8,22 @@ for(const [group,...items] of GROUPS){
  const fields=document.createElement("div");fields.className="fields";
  for(const item of items){const wrap=document.createElement("div");wrap.className="field";const label=document.createElement("label");label.htmlFor=item;label.textContent=item+" (0–100)";
  const input=document.createElement("input");input.id=item;input.type="number";input.min="0";input.max="100";input.step="any";input.inputMode="decimal";input.placeholder="Sem dado";
- input.addEventListener("input",()=>{input.setAttribute("aria-invalid",String(input.value!==""&&(!Number.isFinite(Number(input.value))||Number(input.value)<0||Number(input.value)>100)))});
+ input.addEventListener("input",()=>{input.setAttribute("aria-invalid",String(input.value!==""&&(!Number.isFinite(Number(input.value))||Number(input.value)<0||Number(input.value)>100)));updateProgress()});
  wrap.append(label,input);fields.append(wrap)}
  section.append(fields);root.append(section)
 }
 const result=document.querySelector("#result");
+const progressEl=document.querySelector("#input-progress");
+function updateProgress(){
+ const values={};for(const [group,...items] of GROUPS)for(const id of items)values[id]=document.querySelector("#"+id).value;
+ const progress=summarizeInputProgress(values);
+ const missing=progress.missing.length? " · Ausentes: "+progress.missing.join(", "):"";
+ const invalid=progress.invalid.length? " · Inválidos: "+progress.invalid.join(", "):"";
+ progressEl.textContent=progress.ready
+  ? "11/11 componentes com valores numéricos válidos para uma simulação. Isso não valida as definições nem as evidências."
+  : progress.valid+"/11 valores válidos · "+progress.missing.length+" ausentes · "+progress.invalid.length+" inválidos"+missing+invalid+". O cálculo permanece bloqueado até corrigir os campos.";
+ progressEl.dataset.state=progress.ready?"ready":"pending";
+}
 const period=document.querySelector("#period");
 const caseName=document.querySelector("#case-name");
 const recordsEl=document.querySelector("#records");
@@ -61,4 +72,5 @@ document.querySelector("#export").addEventListener("click",()=>{
  }catch(error){result.textContent="Não foi possível exportar os registros. Tente novamente ou confira as permissões do navegador."}
 });
 renderRecords();
+updateProgress();
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));

@@ -35,6 +35,30 @@ export function validateInputs(input) {
   }
   return { valid: errors.length === 0, values, errors };
 }
+/**
+ * Resume o preenchimento sem converter ausências em zero.
+ * "valid" conta somente entradas numéricas dentro da escala; "supplied"
+ * conta campos não vazios, mesmo quando inválidos.
+ */
+export function summarizeInputProgress(input) {
+  const keys = [...COMPONENTS.R, ...COMPONENTS.F];
+  const checked = validateInputs(input);
+  const supplied = keys.filter(key => {
+    const raw = input?.[key];
+    return raw !== null && raw !== undefined && !(typeof raw === "string" && raw.trim() === "");
+  });
+  const missing = checked.errors.filter(error => error.code === "MISSING").map(error => error.component);
+  const invalid = checked.errors.filter(error => error.code !== "MISSING").map(error => error.component);
+  return {
+    total: keys.length,
+    supplied: supplied.length,
+    valid: Object.keys(checked.values).length,
+    missing,
+    invalid,
+    ready: checked.valid
+  };
+}
+
 export function calculateICEH(input) {
   const checked = validateInputs(input);
   if (!checked.valid) return { status:"BLOCKED", official:false, errors:checked.errors };

@@ -26,6 +26,10 @@ Quando todos os componentes estiverem válidos:
 
 Ausência de dado não é zero. Não há redistribuição de pesos. O cálculo oficial fica bloqueado se algum componente obrigatório estiver ausente ou inválido.
 
+## Calculadora — estado atual
+
+A interface apresenta um indicador de preenchimento dos 11 componentes e separa valores válidos, campos ausentes e entradas inválidas. Esse indicador é apenas uma verificação de entrada: não substitui evidência, ficha metodológica ou validação de componente. Mesmo com 11 valores numéricos, o resultado continua identificado como simulação não oficial.
+
 ## Reconstrução em andamento
 
 O projeto não ficará paralisado pela ausência de arquivos antigos. O material existente será preservado e as partes ausentes serão reconstruídas em versões identificadas, seguindo os objetivos originais e os princípios de evidência e rastreabilidade.
