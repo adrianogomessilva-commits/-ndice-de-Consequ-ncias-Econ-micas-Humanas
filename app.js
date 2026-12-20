@@ -121,9 +121,9 @@ function writeLocalList(key,x){try{localStorage.setItem(key,JSON.stringify(x));r
 function val(id){return byId(id).value.trim()}
 function checkedValues(name){return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value)}
 function setCheckedValues(name,values){const selected=new Set(Array.isArray(values)?values:[]);document.querySelectorAll(`input[name="${name}"]`).forEach(x=>{x.checked=selected.has(x.value)})}
-const SECTOR_LABELS={"EMPREGO":"Emprego e trabalho","RENDA":"Renda e salários","SAUDE":"Saúde","EDUCACAO":"Educação","ENERGIA":"Energia","ALIMENTACAO_AGRICULTURA":"Alimentação e agricultura","AGUA_SANEAMENTO":"Água e saneamento","INDUSTRIA_PRODUCAO":"Indústria e produção","COMERCIO_SERVICOS":"Comércio e serviços","TRANSPORTE_LOGISTICA":"Transporte e logística","HABITACAO":"Habitação","FINANCAS_CREDITO":"Finanças e crédito","INFRAESTRUTURA_CONSTRUCAO":"Infraestrutura e construção","MEIO_AMBIENTE":"Meio ambiente e recursos naturais","TECNOLOGIA_TELECOM":"Tecnologia e telecomunicações","TURISMO":"Turismo","ADMINISTRACAO_PUBLICA":"Administração pública"};
-const IMPACT_LABELS={"MORTES_LESOES":"Mortes e lesões","SAUDE_DOENCAS":"Doenças e efeitos à saúde","DESEMPREGO_OCUPACAO":"Desemprego e perda de ocupação","RENDA_POBREZA":"Redução de renda e pobreza","PRODUCAO_PRODUTIVIDADE":"Perda de produção e produtividade","DANOS_ATIVOS_INFRA":"Danos a bens e infraestrutura","SERVICOS_ESSENCIAIS":"Interrupção de serviços essenciais","DESLOCAMENTO_MORADIA":"Deslocamento e perda de moradia","INFLACAO_CUSTO_VIDA":"Inflação e aumento do custo de vida","ENDIVIDAMENTO":"Endividamento e inadimplência","COMERCIO_INVESTIMENTO":"Perda de comércio e investimento","DEGRADACAO_AMBIENTAL":"Degradação ambiental","INTERRUPCAO_EDUCACIONAL":"Interrupção educacional","INSEGURANCA_ALIMENTAR":"Insegurança alimentar","FISCAL_DIVIDA":"Impactos fiscais e dívida pública","OUTRAS_NAO_CLASSIFICADAS":"Outras consequências / ainda não classificadas"};
-function checkedValues(name){return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(input=>input.value)}
+const SECTOR_LABELS={"EMPREGO":"Emprego e trabalho","RENDA":"Renda e salários","SAUDE":"Saúde","EDUCACAO":"Educação","ENERGIA":"Energia","AGRICULTURA":"Agricultura e pecuária","INDUSTRIA":"Indústria e manufatura","COMERCIO":"Comércio","SERVICOS":"Serviços","FINANCAS":"Sistema financeiro e crédito","AGUA":"Água e saneamento","ALIMENTACAO":"Alimentação e abastecimento","TRANSPORTE":"Transportes e logística","INFRAESTRUTURA":"Infraestrutura e construção","COMUNICACOES":"Comunicações e tecnologia","SETOR_PUBLICO":"Finanças e serviços públicos","COMERCIO_EXTERIOR":"Comércio exterior","ALIMENTACAO_AGRICULTURA":"Alimentação e agricultura","AGUA_SANEAMENTO":"Água e saneamento","INDUSTRIA_PRODUCAO":"Indústria e produção","COMERCIO_SERVICOS":"Comércio e serviços","TRANSPORTE_LOGISTICA":"Transporte e logística","HABITACAO":"Habitação","FINANCAS_CREDITO":"Finanças e crédito","INFRAESTRUTURA_CONSTRUCAO":"Infraestrutura e construção","MEIO_AMBIENTE":"Meio ambiente e recursos naturais","TECNOLOGIA_TELECOM":"Tecnologia e telecomunicações","TURISMO":"Turismo","ADMINISTRACAO_PUBLICA":"Administração pública"};
+const IMPACT_LABELS={"MORTES_LESOES":"Mortes e lesões","MORTES":"Mortes e desaparecimentos","FERIMENTOS":"Ferimentos e adoecimento","DESLOCAMENTO":"Deslocamento e perda de moradia","PERDA_EMPREGO":"Perda de emprego e horas trabalhadas","QUEDA_RENDA":"Queda de renda e consumo","DANOS_ATIVOS":"Danos a bens e ativos físicos","INTERRUPCAO_SERVICOS":"Interrupção de serviços essenciais","PERDA_PRODUCAO":"Perda de produção e produtividade","INFLACAO_PRECOS":"Inflação e aumento de preços","DIVIDA":"Endividamento e inadimplência","PERDA_RECEITA_PUBLICA":"Perda de receita pública","GASTO_EMERGENCIA":"Gastos de resposta e emergência","DANO_AMBIENTAL":"Danos ambientais","PERDA_BIODIVERSIDADE":"Perda de biodiversidade e recursos naturais","IMPACTO_EDUCACIONAL":"Interrupção educacional","IMPACTO_PSICOSSOCIAL":"Consequências psicossociais","COMERCIO_LOGISTICA":"Ruptura comercial e logística","RECONSTRUCAO":"Necessidades de recuperação e reconstrução","OUTRA":"Outra consequência / ainda não classificada","SAUDE_DOENCAS":"Doenças e efeitos à saúde","DESEMPREGO_OCUPACAO":"Desemprego e perda de ocupação","RENDA_POBREZA":"Redução de renda e pobreza","PRODUCAO_PRODUTIVIDADE":"Perda de produção e produtividade","DANOS_ATIVOS_INFRA":"Danos a bens e infraestrutura","SERVICOS_ESSENCIAIS":"Interrupção de serviços essenciais","DESLOCAMENTO_MORADIA":"Deslocamento e perda de moradia","INFLACAO_CUSTO_VIDA":"Inflação e aumento do custo de vida","ENDIVIDAMENTO":"Endividamento e inadimplência","COMERCIO_INVESTIMENTO":"Perda de comércio e investimento","DEGRADACAO_AMBIENTAL":"Degradação ambiental","INTERRUPCAO_EDUCACIONAL":"Interrupção educacional","INSEGURANCA_ALIMENTAR":"Insegurança alimentar","FISCAL_DIVIDA":"Impactos fiscais e dívida pública","OUTRAS_NAO_CLASSIFICADAS":"Outras consequências / ainda não classificadas"};
+
 function setFieldValue(id,value){const field=byId(id),v=value||"";if(field.tagName==="SELECT"&&v&&!Array.from(field.options).some(o=>o.value===v)){const option=node("option",v+" (registro anterior)");option.value=v;field.append(option)}field.value=v}
 function newId(){return globalThis.crypto?.randomUUID?.()||("iceh-"+Date.now()+"-"+Math.random().toString(36).slice(2))}
 function node(tag,text,cls){const x=document.createElement(tag);x.textContent=text??"";if(cls)x.className=cls;return x}
@@ -157,8 +157,6 @@ byId("guided-form").addEventListener("submit",e=>{
   axis3:{recoveryDuration:val("guided-recovery"),status:"INFORMACAO_PRELIMINAR"},
   axis4:{consequenceStatus:val("guided-consequence-status")||"NAO_AVALIADO",notes:val("guided-consequence-notes"),status:"NAO_VALIDADO"},
   axis5:{reportedValue:costValue,currency:val("guided-currency"),valueBasis:val("guided-cost-basis")||"NAO_CLASSIFICADO",notes:val("guided-cost-notes"),status:"VALOR_NAO_VERIFICADO"},
-  sectors:checkedValues("guided-sectors"),
-  impactTypes:checkedValues("guided-impacts")
  };
  const item={id:newId(),name,category:val("guided-kind"),country:val("guided-place"),countryName:val("guided-place")?countryDisplay(val("guided-place")):"",unit:"Não especificada",start:"",end:"",horizon:"",notes:[periodText&&("Período informado: "+periodText),val("guided-description")].filter(Boolean).join("\n"),sectors:checkedValues("guided-sector"),impactCategories:checkedValues("guided-impact"),investigation,createdAt:new Date().toISOString(),status:"REGISTRO_NAO_VALIDADO",origin:"FLUXO_SIMPLIFICADO"};
  if(writeLocalList(EVENT_STORE,[...readLocalList(EVENT_STORE),item])){
@@ -174,10 +172,10 @@ function renderGuidedRecords(){
  for(const item of items){
   const card=document.createElement("article");card.className="record guided-record";
   card.append(node("strong",item.name),node("p",[item.countryName||item.country,item.category,item.notes?.split("\n")[0]].filter(Boolean).join(" · ")||"Aguardando detalhamento"));
-  const ss=(item.sectors||[]).map(x=>SECTOR_LABELS[x]||x),ii=(item.impactCategories||[]).map(x=>IMPACT_LABELS[x]||x);
+  const inv=item.investigation;
+  const ss=(item.sectors||inv?.sectors||[]).map(x=>SECTOR_LABELS[x]||x),ii=(item.impactCategories||inv?.impactTypes||[]).map(x=>IMPACT_LABELS[x]||x);
   if(ss.length)card.append(node("p","Setores selecionados: "+ss.join(", ")));
   if(ii.length)card.append(node("p","Consequências selecionadas: "+ii.join(", ")));
-  const inv=item.investigation;
   if(inv){
    const causeLabel={NATURAL:"Fenômeno natural",FALHA_HUMANA:"Falha humana/técnica",NEGLIGENCIA:"Possível negligência/imprudência",FALHA_PLANEJAMENTO:"Possível falha de planejamento",DELIBERADA:"Possível ação deliberada",COMBINADA:"Causas combinadas",INDETERMINADA:"Causa indeterminada",NAO_INVESTIGADA:"Causa ainda não investigada"};
    const facts=[
@@ -186,8 +184,6 @@ function renderGuidedRecords(){
     inv.axis3?.recoveryDuration&&("Recuperação: "+inv.axis3.recoveryDuration),
     "Consequências: "+({EM_CURSO:"em curso",PARCIALMENTE_RESOLVIDAS:"parcialmente resolvidas",ENCERRADAS:"informadas como encerradas",INDETERMINADO:"indeterminadas",NAO_AVALIADO:"não avaliadas"}[inv.axis4?.consequenceStatus]||"não avaliadas"),
     inv.axis5?.reportedValue!==null&&inv.axis5?.reportedValue!==undefined&&("Valor informado: "+inv.axis5.reportedValue+" "+(inv.axis5.currency||"moeda não informada")),
-    inv.sectors?.length&&("Setores: "+inv.sectors.join(", ")),
-    inv.impactTypes?.length&&("Consequências investigadas: "+inv.impactTypes.join(", "))
    ].filter(Boolean);
    card.append(node("p",facts.join(" · ")));
   }

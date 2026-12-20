@@ -116,3 +116,12 @@
 **Limites:** taxonomia operacional proposta, não classificação oficial universal nem prova de ocorrência. Selecionar setor ou consequência não demonstra impacto, causalidade ou magnitude.
 **Integridade:** fórmula, pesos, componentes R1–R5 e F1–F6, mapeamentos, limites e bloqueios não foram alterados. Nenhuma pontuação é produzida.
 **Cache:** `iceh-shell-v11`.
+
+
+## ICEH-CALC-012 — Consolidação dos catálogos e compatibilidade histórica
+
+**Objetivo:** eliminar a duplicação dos catálogos de setores e consequências no fluxo simplificado, mantendo uma única seleção para evitar divergência e confusão.
+**Alteração:** os catálogos canônicos são os mesmos usados no formulário técnico. A gravação fica nos arrays `sectors` e `impactCategories` do acontecimento.
+**Compatibilidade:** registros anteriores que armazenaram setores e consequências nos campos legados `investigation.sectors` e `investigation.impactTypes` continuam sendo exibidos. Os rótulos antigos são reconhecidos; os registros não são regravados nem descartados.
+**Integridade:** fórmula, pesos, componentes, mapeamentos e regras de cálculo não foram alterados.
+**Cache:** `iceh-shell-v12`.
