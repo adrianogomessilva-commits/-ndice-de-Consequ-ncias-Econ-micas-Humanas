@@ -45,3 +45,35 @@ Em nova consulta à página oficial do IBGE, foi confirmada a publicação **Sis
 **Atenção à comparabilidade:** esta publicação está identificada como referência 2010. O IBGE também documenta o processo de implantação da nova série do SCN com ano-base 2021. Portanto, qualquer série extraída desta publicação deverá guardar explicitamente a edição, a referência metodológica e a data de extração; eventual série futura com base 2021 não poderá ser concatenada automaticamente com a série de referência 2010 sem estudo de compatibilidade e retropolação.
 
 **Estado de obtenção:** os diretórios oficiais XLS e ODS foram localizados, inclusive o arquivo `tab05.ods` no diretório sinótico. A tentativa de obter o binário diretamente pelo ambiente de execução desta sessão não foi concluída. Nenhum valor foi extraído, conferido ou incorporado. A etapa continua pendente até a abertura efetiva do arquivo.
+
+
+## Protocolo de extração controlada — Tabela 5 (versão 2024)
+
+**Arquivo oficial ODS confirmado no índice do próprio FTP do IBGE:**
+`https://ftp.ibge.gov.br/Contas_Nacionais/Sistema_de_Contas_Nacionais/2024/tabelas_ods/sinoticas/tab05.ods`
+
+**Arquivo XLS correspondente:** verificar pelo diretório oficial de tabelas sinóticas, sem presumir equivalência de conteúdo antes de comparar os arquivos.
+
+**Mapeamento preliminar permitido pelo checklist ICEH:** R1 tem como candidato documental o PIB total; R3, o consumo das famílias; R5, as exportações de bens e serviços. Este mapeamento identifica apenas quais linhas/indicadores devem ser procurados; não confirma ainda definição operacional, coluna, unidade, cálculo ou limite ICEH.
+
+### Campos obrigatórios no registro de cada série
+1. Identificador ICEH candidato (R1, R3 ou R5) e status de validação.
+2. Nome literal do indicador na tabela e ótica do PIB a que pertence.
+3. Aba, linha, coluna, unidade, sinal e nota de rodapé.
+4. Tipo de valor: corrente, constante, índice ou variação de volume/preço/valor.
+5. Cobertura temporal e anos efetivamente observados.
+6. Edição da publicação, referência metodológica (2010), data de extração e URL do arquivo.
+7. Revisões, quebras, ausências e diferenças entre XLS e ODS.
+8. Valor bruto preservado, transformação aplicada e memória de cálculo separada.
+9. Relação explícita com a regra ICEH aprovada; se essa regra não estiver recuperada, manter a série em estado documental e não gerar pontuação.
+
+### Sequência de validação
+- Conferir integridade do arquivo e nome das abas.
+- Registrar os cabeçalhos e notas antes de copiar qualquer valor.
+- Conferir manualmente pelo menos um ano de referência e um ano recente diretamente na fonte.
+- Verificar continuidade anual de 2000 a 2024 e distinguir ausência de dado de zero observado.
+- Comparar valores e metadados entre XLS e ODS, se ambos estiverem acessíveis.
+- Somente após conferência, congelar uma cópia de trabalho identificada por hash e registrar a data de obtenção.
+- Não inferir R2, R4, F1–F6 nem qualquer limite U1–U11 a partir da Tabela 5.
+
+**Status nesta sessão:** o índice oficial confirma o arquivo ODS e seu nome, mas o download binário não foi concluído no ambiente. O conteúdo da planilha permanece não inspecionado; nenhuma série foi extraída ou incorporada.
