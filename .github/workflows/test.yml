@@ -17,5 +17,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Executar testes do núcleo de cálculo
+      - name: Verificar sintaxe dos módulos JavaScript
+        run: |
+          node --check app.js
+          node --check calculator-core.js
+          node --check registry-quality.js
+          node --check sw.js
+      - name: Executar testes automatizados
         run: npm test
