@@ -209,3 +209,14 @@
 **Próxima ação:** localizar a planilha mestra original fora das fontes examinadas, por exemplo em arquivo antigo ainda não enviado nesta conversa ou em outra pasta/conta. Se não puder ser recuperada, qualquer reconstrução será identificada como proposta nova, versionada e submetida à validação, nunca como restauração do original.
 
 **Integridade:** nenhuma fórmula, peso, limite, definição, mapeamento, dado, resultado ou registro anterior foi alterado. A fórmula ICEH = 0,5 × R + 0,5 × F e os pesos permanecem intactos. O resultado oficial continua bloqueado até a validação dos onze componentes e suas evidências.
+
+
+## ICEH-CALC-021 — Controle de versão da série oficial do IBGE
+
+**Nova conferência de fonte:** a página oficial do IBGE e o índice das Tabelas Sinóticas confirmam a Tabela 5 do SCN 2024, com cobertura 2000–2024. O diretório oficial ODS também lista `tab05.ods`, além do arquivo XLS já identificado.
+
+**Controle metodológico:** a publicação está identificada como referência 2010 e o IBGE informa que seus dados estão sujeitos a revisões. O IBGE também documenta o processo de implantação de nova série com ano-base 2021. Assim, cada extração ICEH deverá preservar edição, referência metodológica, data de extração e revisões; uma série futura de referência 2021 não será concatenada automaticamente à série de referência 2010 sem análise de compatibilidade.
+
+**Limite operacional:** a tentativa de obter o arquivo binário XLS/ODS diretamente pelo ambiente desta sessão não foi concluída. A localização e a descrição oficial da tabela foram confirmadas, mas nenhum dado foi aberto, extraído, conferido ou incorporado.
+
+**Integridade:** nenhum valor R1, R3 ou R5 foi calculado. Fórmula, pesos, limites, definições, mapeamentos e resultados permanecem inalterados; o resultado oficial continua bloqueado.
