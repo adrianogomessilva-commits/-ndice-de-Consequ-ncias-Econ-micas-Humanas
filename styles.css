@@ -55,3 +55,7 @@
 .guided-extra .field{margin-top:12px}
 .guided-extra input,.guided-extra select,.guided-extra textarea{width:100%;min-width:0;background:#0b151b;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}
 .guided-extra input:focus,.guided-extra select:focus,.guided-extra textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+
+/* Catálogo de países e territórios: seleção padronizada */
+[data-country-select]{width:100%;min-width:0;background:#0b151b;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit}
+[data-country-select]:focus{outline:2px solid var(--gold);outline-offset:1px}

@@ -61,3 +61,14 @@
 **Eixo 5 — Custo:** valor informado opcional, moeda, natureza do valor e explicação/fonte. O valor é armazenado como informação preliminar, não como custo efetivo validado.
 **Persistência:** os dados estruturados são anexados ao registro do acontecimento já existente no armazenamento local `iceh-events-v1`; exportação de backup já inclui os registros de acontecimentos e, portanto, esses campos adicionais.
 **Integridade:** todos os campos dos cinco eixos são opcionais; nenhum deles gera pontuação ou validação automática. A estrutura não altera fórmula, pesos, componentes R/F ou critérios de bloqueio do ICEH. A classificação de causa é declaratória/preliminar e depende de evidência para qualquer conclusão.
+
+
+## ICEH-CALC-008 — Seleção padronizada de países e territórios
+
+**Estado:** implementado no código; testes automatizados e publicação a confirmar.
+**Problema corrigido:** os formulários principais ainda exigiam digitação livre do país, apesar da solicitação de um catálogo selecionável.
+**Interface:** os campos de país do fluxo simplificado e do cadastro técnico passam a ser seletores com bandeira e nome localizado em português. A lista é formada pelos códigos ISO 3166-1 alpha-2, incluindo países e territórios do padrão, com nomes resolvidos por `Intl.DisplayNames` no navegador.
+**Evidências:** abrangência geográfica passa a ter opções padronizadas (global, continental/regional, nacional, subnacional, municipal/local, multipaís ou não identificada).
+**Compatibilidade:** valores antigos em texto livre são preservados como opção legada no seletor de edição; os novos registros guardam o código de país e a denominação apresentada.
+**Integridade:** a seleção é declaratória e não comprova que um país foi afetado. Não houve alteração na fórmula, nos pesos, nos componentes R/F, na metodologia de pontuação ou nos dados já registrados.
+**Limites desta etapa:** os campos que descrevem um acontecimento único (nome, período específico e observações) e os metadados singulares de uma fonte (título, autor/instituição, valor e método) continuam podendo exigir texto. A expansão de todos os catálogos temáticos das demais abas será uma etapa separada; esta entrega corrige o catálogo geográfico e a abrangência.
