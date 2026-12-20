@@ -133,3 +133,11 @@
 **Exibição:** as listas de acontecimentos e do fluxo simplificado leem os campos atuais e, quando necessário, os campos legados. Arrays vazios não ocultam dados antigos.
 **Integridade:** nenhuma informação de seleção é descartada por incompatibilidade de nomenclatura; não há validação automática dos impactos.
 **Método:** fórmula, pesos, componentes e regras de cálculo permanecem inalterados.
+
+
+## ICEH-CALC-014 — Localização da base oficial IBGE/SCN 2024
+
+**Fonte localizada:** IBGE, Sistema de Contas Nacionais — Brasil, 2024, referência 2010; Tabela 5, componentes do PIB sob as três óticas, valores correntes e constantes e variação de volume, preço e valor. A publicação cobre as tabelas sinóticas de 2000 a 2024.
+**Uso previsto:** conferir as séries-base de R1 (PIB total), R3 (consumo das famílias) e R5 (exportações de bens e serviços), conforme pendências do checklist.
+**Estado:** proveniência identificada; arquivo XLS/ODS ainda precisa ser obtido, aberto e conferido por aba, linha, coluna, unidade, período e revisão. Nenhum valor foi extraído ou transformado nesta etapa.
+**Integridade:** não foram alterados fórmula, pesos, limites ou notas de componentes.

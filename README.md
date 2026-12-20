@@ -93,3 +93,8 @@ O campo de instituição/autor/fonte no cadastro de evidências oferece sugestõ
 
 O fluxo simplificado permite selecionar simultaneamente setores econômicos e serviços possivelmente afetados, além de tipos de consequências a investigar. Os setores incluem atividades produtivas, trabalho, renda, finanças, energia, água, alimentação, transporte, infraestrutura, saúde, educação, habitação, turismo, comunicações, setor público, comércio exterior e meio ambiente. Os tipos de consequência incluem efeitos humanos, sociais, econômicos, físicos, ambientais e necessidades de recuperação. As seleções ficam em listas próprias no registro do acontecimento e acompanham o backup local já existente. Registros antigos que guardavam essas escolhas dentro do objeto de investigação continuam sendo lidos. São marcadores de escopo investigativo, não evidência de ocorrência, magnitude, causalidade ou responsabilidade. Nenhuma pontuação, conversão, agregação ou alteração de fórmula é aplicada.
 
+
+
+## Fonte oficial IBGE — SCN 2024
+
+A referência oficial identificada para a conferência das séries macroeconômicas de R1, R3 e R5 é a Tabela 5 do Sistema de Contas Nacionais 2024 (referência 2010), com tabelas sinóticas cobrindo 2000–2024. A localização da fonte não equivale à extração ou validação dos dados. Consulte [docs/base-oficial-ibge-scn-2024.md](docs/base-oficial-ibge-scn-2024.md) para o registro de proveniência e as pendências de conferência.
