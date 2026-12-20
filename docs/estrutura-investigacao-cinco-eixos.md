@@ -90,3 +90,12 @@ Referências iniciais:
 - Não define novos indicadores, limites, normalizações ou pontuações.
 - Não autoriza resultado oficial enquanto componentes, evidências e regras de cálculo não estiverem validados.
 - A ausência de evidência bloqueia a conclusão pertinente; não equivale a zero.
+
+
+## Implementação inicial no fluxo guiado
+
+A interface pública ganhou uma seção opcional, inicialmente recolhida, para registrar informações preliminares dos cinco eixos. Os dados são anexados ao acontecimento no armazenamento local e acompanham a exportação de acontecimentos. Os campos não são obrigatórios; a pessoa pode iniciar a investigação mesmo sem conhecer causa, duração, recuperação, persistência ou custo.
+
+A classificação de causa é apenas uma indicação inicial fornecida pelo usuário e não constitui conclusão sobre responsabilidade ou intenção. O valor financeiro é um valor informado, ainda não verificado nem necessariamente equivalente ao custo total. Fontes, unidades, períodos, atribuição causal e ausência de dupla contagem continuam exigindo investigação.
+
+Esta implementação é uma primeira etapa de coleta estruturada. Ela ainda não consulta automaticamente bases externas, não pré-preenche todos os países, não calcula os cinco eixos e não gera resultado ICEH oficial.
