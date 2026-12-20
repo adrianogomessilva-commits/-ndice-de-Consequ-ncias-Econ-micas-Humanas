@@ -70,3 +70,16 @@
 .choice span{min-width:0}
 
 .catalog-field{border:1px solid var(--line,#344);border-radius:12px;padding:12px;margin:12px 0;min-width:0}.catalog-field legend{font-weight:650;padding:0 6px}.check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px 14px}.check-grid label{display:flex;align-items:flex-start;gap:7px;font-size:.94rem}.check-grid input{margin-top:3px;flex:0 0 auto}
+
+/* Memória de cálculo: transparência aritmética sem atribuir semântica aos códigos */
+.audit-panel{margin-top:14px;padding:15px;border:1px solid var(--line);border-radius:11px;background:#0f1920}
+.audit-panel h3{margin:0 0 8px;color:var(--gold);font-size:16px}
+.audit-panel[hidden]{display:none}
+.audit-table-wrap{max-width:100%;overflow-x:auto}
+.audit-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.audit-table th,.audit-table td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.audit-table th:first-child,.audit-table td:first-child{text-align:left}
+.audit-table tbody th{padding-top:13px;color:var(--gold);text-align:left;border-bottom:1px solid var(--line)}
+.audit-table thead th{color:var(--muted);font-weight:650}
+.audit-table tfoot td{font-weight:750;color:var(--gold);border-top:1px solid var(--gold)}
+.audit-panel p{font-size:12px}

@@ -48,7 +48,7 @@ for(const [group,...items] of GROUPS){
  const fields=document.createElement("div");fields.className="fields";
  for(const item of items){const wrap=document.createElement("div");wrap.className="field";const label=document.createElement("label");label.htmlFor=item;label.textContent=item+" (0–100)";
  const input=document.createElement("input");input.id=item;input.type="number";input.min="0";input.max="100";input.step="any";input.inputMode="decimal";input.placeholder="Sem dado";
- input.addEventListener("input",()=>{input.setAttribute("aria-invalid",String(input.value!==""&&(!Number.isFinite(Number(input.value))||Number(input.value)<0||Number(input.value)>100)));latest=null;saveButton.disabled=true;result.textContent="Campos alterados. Recalcule a simulação antes de salvar; resultados anteriores não serão reutilizados.";updateProgress()});
+ input.addEventListener("input",()=>{input.setAttribute("aria-invalid",String(input.value!==""&&(!Number.isFinite(Number(input.value))||Number(input.value)<0||Number(input.value)>100)));latest=null;saveButton.disabled=true;hideCalculationAudit();result.textContent="Campos alterados. Recalcule a simulação antes de salvar; resultados anteriores não serão reutilizados.";updateProgress()});
  wrap.append(label,input);fields.append(wrap)}
  section.append(fields);root.append(section)
 }
@@ -92,11 +92,39 @@ function renderRecords(){
  }
 }
 let latest=null;
+const auditPanel=document.querySelector("#calculation-audit");
+const auditRows=document.querySelector("#audit-rows");
+const auditTotals=document.querySelector("#audit-totals");
+const auditReconciliation=document.querySelector("#audit-reconciliation");
+function hideCalculationAudit(){auditPanel.hidden=true;auditRows.replaceChildren();auditTotals.replaceChildren();auditReconciliation.textContent=""}
+function renderCalculationAudit(calculated){
+ auditRows.replaceChildren();auditTotals.replaceChildren();
+ const groups=[["Dimensão R",["R1","R2","R3","R4","R5"]],["Dimensão F",["F1","F2","F3","F4","F5","F6"]]];
+ const fmt=value=>Number(value).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:4});
+ for(const [label,keys] of groups){
+  const groupRow=document.createElement("tr"),groupCell=document.createElement("th");
+  groupCell.colSpan=4;groupCell.scope="rowgroup";groupCell.textContent=label;groupRow.append(groupCell);auditRows.append(groupRow);
+  for(const key of keys){
+   const item=calculated.audit.components[key],row=document.createElement("tr");
+   for(const value of [key,fmt(item.value),fmt(item.weight*100)+"%",fmt(item.contribution)]){
+    const cell=document.createElement("td");cell.textContent=value;row.append(cell);
+   }
+   auditRows.append(row);
+  }
+ }
+ const totalRow=document.createElement("tr");
+ for(const value of ["Soma das contribuições","—","100%*",fmt(calculated.audit.contributionSum)]){
+  const cell=document.createElement("td");cell.textContent=value;totalRow.append(cell);
+ }
+ auditTotals.append(totalRow);
+ auditReconciliation.textContent="Resultado calculado: "+fmt(calculated.score)+"/100. Diferença entre a soma das contribuições e o resultado: "+fmt(calculated.audit.differenceFromScore)+". Reconciliação numérica: "+(calculated.audit.withinTolerance?"dentro da tolerância definida.":"fora da tolerância; revisar implementação.");
+ auditPanel.hidden=false;
+}
 document.querySelector("#calculate").addEventListener("click",()=>{
  const values={};for(const [group,...items] of GROUPS)for(const id of items)values[id]=document.querySelector("#"+id).value;
  const calculated=calculateICEH(values);
- if(calculated.status==="BLOCKED"){result.textContent="CÁLCULO BLOQUEADO — "+calculated.errors.map(e=>e.component+" ("+e.message+")").join("; ");latest=null;saveButton.disabled=true;return}
- latest={values,calculated};saveButton.disabled=false;
+ if(calculated.status==="BLOCKED"){result.textContent="CÁLCULO BLOQUEADO — "+calculated.errors.map(e=>e.component+" ("+e.message+")").join("; ");latest=null;saveButton.disabled=true;hideCalculationAudit();return}
+ latest={values,calculated};saveButton.disabled=false;renderCalculationAudit(calculated);
  result.textContent="SIMULAÇÃO NÃO OFICIAL · R = "+calculated.R.toFixed(2)+" · F = "+calculated.F.toFixed(2)+" · ICEH = "+calculated.score.toFixed(2)+" / 100. Cálculo matemático válido; definições e evidências dos componentes ainda não estão aprovadas.";
 });
 document.querySelector("#save").addEventListener("click",()=>{
@@ -104,7 +132,7 @@ document.querySelector("#save").addEventListener("click",()=>{
  const all=records();const item={id:crypto.randomUUID(),name:caseName.value.trim(),period:period.value,createdAt:new Date().toISOString(),score:latest.calculated.score,R:latest.calculated.R,F:latest.calculated.F,values:latest.values,audit:latest.calculated.audit,official:false};
  all.push(item);if(!persistRecords(all))return;renderRecords();latest=null;saveButton.disabled=true;result.textContent+=" Simulação salva somente neste dispositivo. Para salvar outra versão, faça novo cálculo.";
 });
-document.querySelector("#clear").addEventListener("click",()=>{root.querySelectorAll("input").forEach(x=>{x.value="";x.removeAttribute("aria-invalid")});caseName.value="";latest=null;saveButton.disabled=true;result.textContent="Resultado bloqueado: faltam dados.";updateProgress()});
+document.querySelector("#clear").addEventListener("click",()=>{root.querySelectorAll("input").forEach(x=>{x.value="";x.removeAttribute("aria-invalid")});caseName.value="";latest=null;saveButton.disabled=true;hideCalculationAudit();result.textContent="Resultado bloqueado: faltam dados.";updateProgress()});
 document.querySelector("#export").addEventListener("click",()=>{
  try{
   const backup={schema:"iceh-local-backup-v2",exportedAt:new Date().toISOString(),simulations:records(),events:readLocalList(EVENT_STORE),evidence:readLocalList(EVIDENCE_STORE)};

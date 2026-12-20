@@ -159,3 +159,12 @@
 **Comportamento:** o botão de salvar começa desabilitado, é habilitado somente após cálculo completo e válido, e volta a ser desabilitado sempre que qualquer componente é alterado ou a simulação é limpa. O resultado anterior é invalidado imediatamente. Depois de salvar, o botão é desabilitado para evitar gravações duplicadas acidentais; uma nova gravação exige novo cálculo.
 **Integridade:** não altera fórmula, pesos, definições, evidências, critérios de validação ou status oficial. Impede apenas que uma simulação obsoleta seja salva como se refletisse os valores atuais.
 **Compatibilidade:** não modifica registros antigos nem o formato de backup. Cache PWA atualizado para `iceh-shell-v14`.
+
+
+## ICEH-CALC-017 — Exibição da memória matemática no painel
+
+**Objetivo:** permitir que a pessoa confira visualmente como cada valor informado participa da simulação, sem precisar interpretar apenas o resultado agregado.
+**Interface:** após uma simulação completa, o painel exibe uma tabela com os onze códigos, seus valores, pesos percentuais e contribuições individuais, agrupados em R e F. Exibe também a soma das contribuições, o resultado e a diferença numérica entre ambos.
+**Transparência metodológica:** a tabela identifica R1–R5 e F1–F6 somente pelos códigos. Não atribui nomes, indicadores, limites ou significados ainda pendentes de recuperação e validação. O aviso informa que memória aritmética não comprova evidências nem valida o componente.
+**Segurança de estado:** a memória é ocultada e limpa quando qualquer componente muda, quando o cálculo é bloqueado ou quando os campos são limpos; só reaparece após novo cálculo válido.
+**Integridade:** fórmula, pesos, limites, definições, mapeamentos, status não oficial e registros históricos permanecem inalterados. Cache PWA atualizado para `iceh-shell-v15`.
