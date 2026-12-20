@@ -8,7 +8,7 @@ test("resumo vazio não inventa registros ou pendências", () => {
     evidenceCount: 0,
     linkedEvidenceCount: 0,
     eventsWithoutEvidence: 0,
-    eventsWithoutCompletePeriod: 0,
+    eventsWithoutStartDate: 0,
     eventsWithoutGeography: 0,
     evidenceUnlinked: 0,
     evidenceWithoutLocator: 0,
@@ -25,7 +25,22 @@ test("acontecimento sem evidência e sem período é apontado separadamente", ()
   ], []);
   assert.equal(summary.eventCount, 1);
   assert.equal(summary.eventsWithoutEvidence, 1);
-  assert.equal(summary.eventsWithoutCompletePeriod, 1);
+  assert.equal(summary.eventsWithoutStartDate, 1);
+  assert.equal(summary.eventsWithoutGeography, 0);
+});
+
+test("data final desconhecida não é tratada automaticamente como falha", () => {
+  const summary = summarizeRegistryCompleteness([
+    { id: "event-current", name: "Evento em curso", geography: "GLOBAL", start: "2020-01-01", end: "" }
+  ], []);
+  assert.equal(summary.eventsWithoutStartDate, 0);
+  assert.equal(summary.eventsWithoutGeography, 0);
+});
+
+test("população declarada ajuda a identificar o recorte sem país principal", () => {
+  const summary = summarizeRegistryCompleteness([
+    { id: "event-population", name: "Estudo populacional", population: "Trabalhadores formais", start: "2020-01-01" }
+  ], []);
   assert.equal(summary.eventsWithoutGeography, 0);
 });
 
