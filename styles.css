@@ -83,3 +83,17 @@
 .audit-table thead th{color:var(--muted);font-weight:650}
 .audit-table tfoot td{font-weight:750;color:var(--gold);border-top:1px solid var(--gold)}
 .audit-panel p{font-size:12px}
+
+
+/* Orientação de preenchimento e checklist de registros */
+.field-help{display:block;margin-top:5px;color:#aebcc6;font-size:12px;line-height:1.45;font-weight:400}
+.registry-form .field-help{color:#aebcc6}
+.entry-quality{margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:#0f1920}
+.entry-quality>p{margin:5px 0;color:var(--muted);font-size:13px}
+.entry-quality ul{margin:10px 0 0;padding-left:20px}
+.entry-quality li{margin:6px 0;color:var(--muted);font-size:13px}
+.tab-nav{scroll-behavior:smooth}
+.tab-button{min-height:44px}
+@media(max-width:520px){.field-help{font-size:11px}.entry-quality{padding:12px}}
+
+.tab-panel{scroll-margin-top:14px}
