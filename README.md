@@ -28,7 +28,7 @@ Ausência de dado não é zero. Não há redistribuição de pesos. O cálculo o
 
 ## Calculadora — estado atual
 
-A interface apresenta um indicador de preenchimento dos 11 componentes e separa valores válidos, campos ausentes e entradas inválidas. Esse indicador é apenas uma verificação de entrada: não substitui evidência, ficha metodológica ou validação de componente. Mesmo com 11 valores numéricos, o resultado continua identificado como simulação não oficial.
+O painel também ganhou abas informativas para Visão geral, Acontecimento, Evidências, Dimensão R, Dimensão F, Conferência e Metodologia. Cada uma explica seu propósito e registra as pendências sem inventar definições históricas. A interface apresenta um indicador de preenchimento dos 11 componentes e separa valores válidos, campos ausentes e entradas inválidas. Esse indicador é apenas uma verificação de entrada: não substitui evidência, ficha metodológica ou validação de componente. Mesmo com 11 valores numéricos, o resultado continua identificado como simulação não oficial.
 
 ## Reconstrução em andamento
 

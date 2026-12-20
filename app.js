@@ -1,4 +1,17 @@
 import { calculateICEH, summarizeInputProgress } from "./calculator-core.js";
+
+const tabButtons=[...document.querySelectorAll('[role="tab"][data-tab]')];
+const tabPanels=[...document.querySelectorAll('[role="tabpanel"][data-panel]')];
+function activateTab(name,focus=false){
+ for(const button of tabButtons){const selected=button.dataset.tab===name;button.setAttribute("aria-selected",String(selected));button.tabIndex=selected?0:-1;button.classList.toggle("active",selected);if(selected&&focus)button.focus()}
+ for(const panel of tabPanels)panel.hidden=panel.dataset.panel!==name;
+}
+for(const button of tabButtons){
+ button.addEventListener("click",()=>activateTab(button.dataset.tab));
+ button.addEventListener("keydown",event=>{const i=tabButtons.indexOf(button);let n=i;if(event.key==="ArrowRight")n=(i+1)%tabButtons.length;else if(event.key==="ArrowLeft")n=(i-1+tabButtons.length)%tabButtons.length;else if(event.key==="Home")n=0;else if(event.key==="End")n=tabButtons.length-1;else return;event.preventDefault();activateTab(tabButtons[n].dataset.tab,true)});
+}
+activateTab("overview");
+
 const GROUPS=[["R","R1","R2","R3","R4","R5"],["F","F1","F2","F3","F4","F5","F6"]];
 const STORE="iceh-local-records-v1";
 const root=document.querySelector("#groups");
