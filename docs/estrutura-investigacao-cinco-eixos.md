@@ -60,6 +60,12 @@ Os cinco eixos devem ser examinados considerando:
 
 Cada número deve preservar a definição da fonte. Não misturar contagens incompatíveis nem tratar ausência de informação como zero.
 
+## Registro preliminar no formulário
+
+No fluxo guiado, a informação sobre causa/responsabilidade pode receber uma classificação de estado: observação documentada, dado oficial, declaração oficial, conclusão oficial, estimativa independente, alegação, hipótese, projeção, informação contestada ou ainda não classificada. Essa classificação descreve a natureza da informação apresentada; não comprova a causa, não decide controvérsias e não atribui culpa.
+
+O período informado pelo usuário é preservado em campo próprio, separado das datas exatas de início e fim. Um período textual (por exemplo, um ano ou intervalo aproximado) não deve ser convertido automaticamente em datas precisas. Os dados permanecem preliminares até a conferência das evidências.
+
 ## Linha temporal do acontecimento
 
 O registro deve manter três relógios separados:

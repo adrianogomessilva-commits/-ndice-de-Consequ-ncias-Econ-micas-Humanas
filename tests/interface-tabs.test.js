@@ -58,3 +58,14 @@ test("as abas técnicas continuam bloqueando a pontuação oficial na orientaç�
   assert.match(html, /Não distribua pesos adicionais nem invente limites/);
   assert.match(app, /SIMULAÇÃO NÃO OFICIAL/);
 });
+test("a versão do cache offline é atualizada junto com a interface", () => {
+  assert.match(serviceWorker, /iceh-shell-v17/);
+});
+
+test("o fluxo guiado classifica o estado da informação causal e preserva o período em campo próprio", () => {
+  assert.ok(html.includes('id="guided-cause-evidence"'));
+  assert.match(html, /Informação contestada/);
+  assert.ok(app.includes('evidenceStatus:val("guided-cause-evidence")||"NAO_CLASSIFICADA"'));
+  assert.ok(app.includes("reportedPeriod:periodText"));
+  assert.ok(app.includes("item.reportedPeriod&&"));
+});

@@ -227,13 +227,13 @@ byId("guided-form").addEventListener("submit",e=>{
  const costValue=rawCost===""?null:Number(rawCost);
  if(rawCost!==""&&(!Number.isFinite(costValue)||costValue<0)){byId("guided-feedback").textContent="O valor do prejuízo precisa ser um número válido, igual ou maior que zero.";byId("guided-cost").focus();return}
  const investigation={
-  axis1:{causeType:val("guided-cause")||"NAO_INVESTIGADA",notes:val("guided-cause-notes"),status:"NAO_VALIDADO"},
+  axis1:{causeType:val("guided-cause")||"NAO_INVESTIGADA",notes:val("guided-cause-notes"),evidenceStatus:val("guided-cause-evidence")||"NAO_CLASSIFICADA",status:"NAO_VALIDADO"},
   axis2:{eventDuration:val("guided-event-duration"),status:"INFORMACAO_PRELIMINAR"},
   axis3:{recoveryDuration:val("guided-recovery"),status:"INFORMACAO_PRELIMINAR"},
   axis4:{consequenceStatus:val("guided-consequence-status")||"NAO_AVALIADO",notes:val("guided-consequence-notes"),status:"NAO_VALIDADO"},
   axis5:{reportedValue:costValue,currency:val("guided-currency"),valueBasis:val("guided-cost-basis")||"NAO_CLASSIFICADO",notes:val("guided-cost-notes"),status:"VALOR_NAO_VERIFICADO"},
  };
- const item={id:newId(),name,category:val("guided-kind"),country:val("guided-place"),countryName:val("guided-place")?countryDisplay(val("guided-place")):"",unit:"Não especificada",start:"",end:"",horizon:"",notes:[periodText&&("Período informado: "+periodText),val("guided-description")].filter(Boolean).join("\n"),sectors:checkedValues("guided-sector"),impactCategories:checkedValues("guided-impact"),investigation,createdAt:new Date().toISOString(),status:"REGISTRO_NAO_VALIDADO",origin:"FLUXO_SIMPLIFICADO"};
+ const item={id:newId(),name,category:val("guided-kind"),country:val("guided-place"),countryName:val("guided-place")?countryDisplay(val("guided-place")):"",unit:"Não especificada",start:"",end:"",horizon:"",reportedPeriod:periodText,notes:[periodText&&("Período informado: "+periodText),val("guided-description")].filter(Boolean).join("\n"),sectors:checkedValues("guided-sector"),impactCategories:checkedValues("guided-impact"),investigation,createdAt:new Date().toISOString(),status:"REGISTRO_NAO_VALIDADO",origin:"FLUXO_SIMPLIFICADO"};
  if(writeLocalList(EVENT_STORE,[...readLocalList(EVENT_STORE),item])){
   byId("guided-form").reset();
   byId("guided-feedback").textContent="Acontecimento registrado neste dispositivo. Próxima etapa: reunir fontes e informações sobre as consequências. Ainda não há pontuação nem conclusão validada.";
@@ -255,6 +255,8 @@ function renderGuidedRecords(){
    const causeLabel={NATURAL:"Fenômeno natural",FALHA_HUMANA:"Falha humana/técnica",NEGLIGENCIA:"Possível negligência/imprudência",FALHA_PLANEJAMENTO:"Possível falha de planejamento",DELIBERADA:"Possível ação deliberada",COMBINADA:"Causas combinadas",INDETERMINADA:"Causa indeterminada",NAO_INVESTIGADA:"Causa ainda não investigada"};
    const facts=[
     "Causa: "+(causeLabel[inv.axis1?.causeType]||"Não informada"),
+    inv.axis1?.evidenceStatus&&("Estado da informação: "+({OBSERVACAO_DOCUMENTADA:"observação documentada",DADO_OFICIAL:"dado oficial",DECLARACAO_OFICIAL:"declaração oficial",CONCLUSAO_OFICIAL:"conclusão oficial",ESTIMATIVA_INDEPENDENTE:"estimativa independente",ALEGACAO:"alegação",HIPOTESE:"hipótese",PROJECAO:"projeção",CONTESTADA:"contestada",NAO_CLASSIFICADA:"não classificada"}[inv.axis1.evidenceStatus]||"não classificada")),
+    item.reportedPeriod&&("Período informado: "+item.reportedPeriod),
     inv.axis2?.eventDuration&&("Duração: "+inv.axis2.eventDuration),
     inv.axis3?.recoveryDuration&&("Recuperação: "+inv.axis3.recoveryDuration),
     "Consequências: "+({EM_CURSO:"em curso",PARCIALMENTE_RESOLVIDAS:"parcialmente resolvidas",ENCERRADAS:"informadas como encerradas",INDETERMINADO:"indeterminadas",NAO_AVALIADO:"não avaliadas"}[inv.axis4?.consequenceStatus]||"não avaliadas"),

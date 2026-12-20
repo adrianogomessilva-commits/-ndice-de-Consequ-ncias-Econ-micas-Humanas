@@ -37,6 +37,12 @@ Um registro deve delimitar **o que aconteceu** e **qual recorte está sendo estu
 
 A data final pode ficar vazia quando o evento ainda estiver em curso ou quando seu encerramento não for conhecido. O checklist não considera a ausência da data final uma falha automática; a validação só impede uma data final anterior à inicial.
 
+### Informações preliminares dos cinco eixos
+
+No formulário inicial, o período informado é guardado separadamente das datas exatas. Preserve a forma como a fonte ou o pesquisador descreveu o intervalo; não invente dia ou mês.
+
+Para causa e responsabilidade, classifique o estado da informação (observação documentada, dado ou declaração oficial, conclusão oficial, estimativa independente, alegação, hipótese, projeção, contestada ou não classificada). Essa classificação não é uma conclusão sobre culpa ou causalidade. Sempre que possível, cadastre a fonte completa na aba Evidências e vincule-a ao acontecimento correspondente.
+
 ## 3. Evidências
 
 Cadastre cada número, afirmação ou documento separadamente. Sempre vincule a evidência a um acontecimento.
