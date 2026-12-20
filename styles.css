@@ -20,3 +20,13 @@
 .component-row span{color:var(--muted);font-size:13px}
 .component-row em{font-style:normal;font-size:11px;color:var(--muted);white-space:nowrap}
 @media(max-width:520px){.component-row{grid-template-columns:38px 1fr}.component-row em{grid-column:2}}
+
+/* Formulários e registros */
+.registry-form{display:grid;gap:14px;margin:18px 0 24px;padding:15px;background:#0f1920;border:1px solid var(--line);border-radius:12px}
+.registry-form textarea,.registry-form input,.registry-form select{width:100%;min-width:0;background:#0b151b;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}
+.registry-form textarea{resize:vertical}
+.registry-form input:focus,.registry-form select:focus,.registry-form textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.registry-record{grid-template-columns:1fr auto}
+.registry-record p{grid-column:1/-1;overflow-wrap:anywhere}
+.registry-record a{grid-column:1/-1;font-size:13px}
+@media(max-width:520px){.registry-form{padding:11px}.registry-record{grid-template-columns:1fr auto}}

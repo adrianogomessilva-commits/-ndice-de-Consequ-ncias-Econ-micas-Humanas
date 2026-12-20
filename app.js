@@ -14,6 +14,8 @@ activateTab("overview");
 
 const GROUPS=[["R","R1","R2","R3","R4","R5"],["F","F1","F2","F3","F4","F5","F6"]];
 const STORE="iceh-local-records-v1";
+const EVENT_STORE="iceh-events-v1";
+const EVIDENCE_STORE="iceh-evidence-v1";
 const root=document.querySelector("#groups");
 for(const [group,...items] of GROUPS){
  const section=document.createElement("section");section.className="group";
@@ -78,7 +80,8 @@ document.querySelector("#save").addEventListener("click",()=>{
 document.querySelector("#clear").addEventListener("click",()=>{root.querySelectorAll("input").forEach(x=>{x.value="";x.removeAttribute("aria-invalid")});caseName.value="";latest=null;result.textContent="Resultado bloqueado: faltam dados."});
 document.querySelector("#export").addEventListener("click",()=>{
  try{
-  const blob=new Blob([JSON.stringify(records(),null,2)],{type:"application/json"});
+  const backup={schema:"iceh-local-backup-v2",exportedAt:new Date().toISOString(),simulations:records(),events:readLocalList(EVENT_STORE),evidence:readLocalList(EVIDENCE_STORE)};
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob);const a=document.createElement("a");
   a.href=url;a.download="iceh-registros-locais.json";document.body.append(a);a.click();a.remove();
   window.setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -86,4 +89,25 @@ document.querySelector("#export").addEventListener("click",()=>{
 });
 renderRecords();
 updateProgress();
+
+const byId=id=>document.getElementById(id);
+function readLocalList(key){try{const x=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(x)?x.filter(v=>v&&typeof v==="object"&&typeof v.id==="string"):[]}catch{return []}}
+function writeLocalList(key,x){try{localStorage.setItem(key,JSON.stringify(x));return true}catch{result.textContent="Falha ao salvar no dispositivo. Exporte os dados e verifique o espaço disponível.";return false}}
+function val(id){return byId(id).value.trim()}
+function newId(){return globalThis.crypto?.randomUUID?.()||("iceh-"+Date.now()+"-"+Math.random().toString(36).slice(2))}
+function node(tag,text,cls){const x=document.createElement(tag);x.textContent=text??"";if(cls)x.className=cls;return x}
+function renderEventRecords(){
+ const items=readLocalList(EVENT_STORE),target=byId("event-records"),select=byId("evidence-event");target.replaceChildren();select.replaceChildren();const opt=node("option","Selecione um acontecimento");opt.value="";select.append(opt);
+ if(!items.length)target.append(node("p","Nenhum acontecimento cadastrado neste dispositivo."));
+ for(const item of items){const option=node("option",item.name+" — "+(item.country||"território não informado"));option.value=item.id;select.append(option);const card=document.createElement("article");card.className="record registry-record";card.append(node("strong",item.name),node("p",[item.category,item.country,item.unit,[item.start,item.end].filter(Boolean).join(" a ")].filter(Boolean).join(" · ")||"Sem delimitação adicional"),node("p",item.notes||"Sem observações adicionais"));const del=node("button","Excluir","secondary small");del.type="button";del.addEventListener("click",()=>{if(readLocalList(EVIDENCE_STORE).some(e=>e.eventId===item.id)){result.textContent="Exclua primeiro as evidências vinculadas para preservar a integridade do histórico.";return}if(writeLocalList(EVENT_STORE,readLocalList(EVENT_STORE).filter(x=>x.id!==item.id)))renderEventRecords()});card.append(del);target.append(card)}
+}
+function renderEvidenceRecords(){
+ const target=byId("evidence-records");target.replaceChildren();const names=new Map(readLocalList(EVENT_STORE).map(x=>[x.id,x.name])),items=readLocalList(EVIDENCE_STORE);
+ if(!items.length){target.append(node("p","Nenhuma evidência cadastrada neste dispositivo."));return}
+ for(const item of items.slice().reverse()){const card=document.createElement("article");card.className="record registry-record";card.append(node("strong",item.title),node("p",[names.get(item.eventId)||"Acontecimento não localizado",item.type,item.source].join(" · ")),node("p",[item.value&&("Valor: "+item.value),item.unit&&("Unidade: "+item.unit),item.period&&("Período: "+item.period),item.scope&&("Abrangência: "+item.scope)].filter(Boolean).join(" · ")||"Sem valor numérico"));if(item.url){const link=document.createElement("a");link.href=item.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Abrir fonte registrada";card.append(link)}if(item.limits)card.append(node("p","Limitações: "+item.limits));const del=node("button","Excluir","secondary small");del.type="button";del.addEventListener("click",()=>{if(writeLocalList(EVIDENCE_STORE,readLocalList(EVIDENCE_STORE).filter(x=>x.id!==item.id)))renderEvidenceRecords()});card.append(del);target.append(card)}
+}
+byId("event-form").addEventListener("submit",e=>{e.preventDefault();const name=val("event-name"),start=val("event-start"),end=val("event-end");if(!name)return;if(start&&end&&end<start){result.textContent="A data final não pode ser anterior à data inicial.";byId("event-end").focus();return}const item={id:newId(),name,category:val("event-category"),country:val("event-country"),unit:val("event-unit"),start,end,horizon:val("event-horizon"),notes:val("event-notes"),createdAt:new Date().toISOString(),status:"REGISTRO_NAO_VALIDADO"};if(writeLocalList(EVENT_STORE,[...readLocalList(EVENT_STORE),item])){byId("event-form").reset();renderEventRecords();result.textContent="Acontecimento salvo localmente; ainda não validado metodologicamente."}});
+byId("evidence-form").addEventListener("submit",e=>{e.preventDefault();if(["evidence-event","evidence-type","evidence-title","evidence-source"].some(id=>!val(id))){result.textContent="Preencha acontecimento, tipo, título e fonte.";return}const url=val("evidence-url");if(url){try{const u=new URL(url);if(!["http:","https:"].includes(u.protocol))throw Error()}catch{result.textContent="Informe uma URL HTTP ou HTTPS válida.";byId("evidence-url").focus();return}}const item={id:newId(),eventId:val("evidence-event"),type:val("evidence-type"),title:val("evidence-title"),source:val("evidence-source"),url,value:val("evidence-value"),unit:val("evidence-unit"),period:val("evidence-period"),scope:val("evidence-scope"),published:val("evidence-published"),consulted:val("evidence-consulted"),method:val("evidence-method"),limits:val("evidence-limits"),createdAt:new Date().toISOString(),status:"REGISTRO_NAO_VALIDADO"};if(writeLocalList(EVIDENCE_STORE,[...readLocalList(EVIDENCE_STORE),item])){byId("evidence-form").reset();renderEvidenceRecords();result.textContent="Evidência registrada localmente; fonte e conteúdo ainda precisam de conferência."}});
+renderEventRecords();renderEvidenceRecords();
+
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));

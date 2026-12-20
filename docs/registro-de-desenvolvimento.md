@@ -16,3 +16,13 @@
 **Conteúdo:** explicações, estados de informação, padrões de registro e pendências documentais. R1–R5 e F1–F6 são exibidos sem inventar nomes, indicadores ou limites.  
 **Acessibilidade:** navegação por teclado, foco e atributos ARIA.  
 **Preservação:** calculadora, histórico local, exportação, IDs existentes, fórmula e pesos mantidos. As abas informativas não alegam que formulários de evento ou evidência já estejam persistidos.
+
+## ICEH-CALC-003 — Cadastros locais de acontecimentos e evidências
+
+**Estado:** implementado; testes automatizados e publicação a confirmar.  
+**Acontecimento:** formulário com nome, categoria, território, unidade de análise, período, horizonte e observações.  
+**Evidência:** vínculo obrigatório a acontecimento, tipo, título, fonte, URL opcional, valor/unidade, período, abrangência, datas, método e limitações.  
+**Persistência:** armazenamento local, separado das simulações. Registros podem ser consultados e excluídos. A exclusão de acontecimento com evidências vinculadas é bloqueada para evitar registros órfãos.  
+**Exportação:** pacote JSON versionado com simulações, acontecimentos e evidências.  
+**Validações:** campos essenciais, intervalo de datas e protocolo HTTP/HTTPS.  
+**Limites:** sem sincronização em nuvem ou validação automática de fontes. Dados podem ser perdidos se o armazenamento do aplicativo for apagado; recomenda-se exportar backups.
