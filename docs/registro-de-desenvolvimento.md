@@ -151,3 +151,11 @@
 **Persistência:** novas simulações salvas passam a incluir essa memória de cálculo no registro local e nos backups já existentes. Registros antigos permanecem compatíveis e não são modificados.
 **Testes:** verificam os pesos de 10% em R, 1/12 em F, os pesos de 50% por dimensão, a identificação dos onze componentes e a reconciliação da soma das contribuições com o resultado, dentro de tolerância numérica de 1e-10.
 **Integridade:** a fórmula ICEH = 0,5 × R + 0,5 × F, as definições, os limites, os mapeamentos e os critérios de bloqueio permanecem inalterados. A memória melhora a rastreabilidade matemática; não valida evidências nem transforma simulação em resultado oficial.
+
+
+## ICEH-CALC-016 — Bloqueio de salvamento de simulação desatualizada
+
+**Problema corrigido:** após calcular, a pessoa podia alterar um ou mais componentes e salvar inadvertidamente o resultado anterior, que já não correspondia aos campos visíveis.
+**Comportamento:** o botão de salvar começa desabilitado, é habilitado somente após cálculo completo e válido, e volta a ser desabilitado sempre que qualquer componente é alterado ou a simulação é limpa. O resultado anterior é invalidado imediatamente. Depois de salvar, o botão é desabilitado para evitar gravações duplicadas acidentais; uma nova gravação exige novo cálculo.
+**Integridade:** não altera fórmula, pesos, definições, evidências, critérios de validação ou status oficial. Impede apenas que uma simulação obsoleta seja salva como se refletisse os valores atuais.
+**Compatibilidade:** não modifica registros antigos nem o formato de backup. Cache PWA atualizado para `iceh-shell-v14`.

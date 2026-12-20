@@ -48,12 +48,14 @@ for(const [group,...items] of GROUPS){
  const fields=document.createElement("div");fields.className="fields";
  for(const item of items){const wrap=document.createElement("div");wrap.className="field";const label=document.createElement("label");label.htmlFor=item;label.textContent=item+" (0–100)";
  const input=document.createElement("input");input.id=item;input.type="number";input.min="0";input.max="100";input.step="any";input.inputMode="decimal";input.placeholder="Sem dado";
- input.addEventListener("input",()=>{input.setAttribute("aria-invalid",String(input.value!==""&&(!Number.isFinite(Number(input.value))||Number(input.value)<0||Number(input.value)>100)));updateProgress()});
+ input.addEventListener("input",()=>{input.setAttribute("aria-invalid",String(input.value!==""&&(!Number.isFinite(Number(input.value))||Number(input.value)<0||Number(input.value)>100)));latest=null;saveButton.disabled=true;result.textContent="Campos alterados. Recalcule a simulação antes de salvar; resultados anteriores não serão reutilizados.";updateProgress()});
  wrap.append(label,input);fields.append(wrap)}
  section.append(fields);root.append(section)
 }
 const result=document.querySelector("#result");
 const progressEl=document.querySelector("#input-progress");
+const saveButton=document.querySelector("#save");
+saveButton.disabled=true;
 function updateProgress(){
  const values={};for(const [group,...items] of GROUPS)for(const id of items)values[id]=document.querySelector("#"+id).value;
  const progress=summarizeInputProgress(values);
@@ -93,16 +95,16 @@ let latest=null;
 document.querySelector("#calculate").addEventListener("click",()=>{
  const values={};for(const [group,...items] of GROUPS)for(const id of items)values[id]=document.querySelector("#"+id).value;
  const calculated=calculateICEH(values);
- if(calculated.status==="BLOCKED"){result.textContent="CÁLCULO BLOQUEADO — "+calculated.errors.map(e=>e.component+" ("+e.message+")").join("; ");latest=null;return}
- latest={values,calculated};
+ if(calculated.status==="BLOCKED"){result.textContent="CÁLCULO BLOQUEADO — "+calculated.errors.map(e=>e.component+" ("+e.message+")").join("; ");latest=null;saveButton.disabled=true;return}
+ latest={values,calculated};saveButton.disabled=false;
  result.textContent="SIMULAÇÃO NÃO OFICIAL · R = "+calculated.R.toFixed(2)+" · F = "+calculated.F.toFixed(2)+" · ICEH = "+calculated.score.toFixed(2)+" / 100. Cálculo matemático válido; definições e evidências dos componentes ainda não estão aprovadas.";
 });
 document.querySelector("#save").addEventListener("click",()=>{
  if(!latest){result.textContent="Calcule uma simulação completa antes de salvar.";return}
  const all=records();const item={id:crypto.randomUUID(),name:caseName.value.trim(),period:period.value,createdAt:new Date().toISOString(),score:latest.calculated.score,R:latest.calculated.R,F:latest.calculated.F,values:latest.values,audit:latest.calculated.audit,official:false};
- all.push(item);if(!persistRecords(all))return;renderRecords();result.textContent+=" Simulação salva somente neste dispositivo.";
+ all.push(item);if(!persistRecords(all))return;renderRecords();latest=null;saveButton.disabled=true;result.textContent+=" Simulação salva somente neste dispositivo. Para salvar outra versão, faça novo cálculo.";
 });
-document.querySelector("#clear").addEventListener("click",()=>{root.querySelectorAll("input").forEach(x=>{x.value="";x.removeAttribute("aria-invalid")});caseName.value="";latest=null;result.textContent="Resultado bloqueado: faltam dados."});
+document.querySelector("#clear").addEventListener("click",()=>{root.querySelectorAll("input").forEach(x=>{x.value="";x.removeAttribute("aria-invalid")});caseName.value="";latest=null;saveButton.disabled=true;result.textContent="Resultado bloqueado: faltam dados.";updateProgress()});
 document.querySelector("#export").addEventListener("click",()=>{
  try{
   const backup={schema:"iceh-local-backup-v2",exportedAt:new Date().toISOString(),simulations:records(),events:readLocalList(EVENT_STORE),evidence:readLocalList(EVIDENCE_STORE)};
