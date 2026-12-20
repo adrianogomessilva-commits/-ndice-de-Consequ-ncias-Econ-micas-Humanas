@@ -168,3 +168,16 @@
 **Transparência metodológica:** a tabela identifica R1–R5 e F1–F6 somente pelos códigos. Não atribui nomes, indicadores, limites ou significados ainda pendentes de recuperação e validação. O aviso informa que memória aritmética não comprova evidências nem valida o componente.
 **Segurança de estado:** a memória é ocultada e limpa quando qualquer componente muda, quando o cálculo é bloqueado ou quando os campos são limpos; só reaparece após novo cálculo válido.
 **Integridade:** fórmula, pesos, limites, definições, mapeamentos, status não oficial e registros históricos permanecem inalterados. Cache PWA atualizado para `iceh-shell-v15`.
+
+
+## ICEH-CALC-018 — Conferência de CI e localização direta da Tabela 5 do IBGE
+
+**Verificação do repositório:** o commit `0570c846790468632806e52156279d4dab462c6e` foi conferido. O fluxo `ICEH — testes automatizados` (execução 60) terminou com conclusão `success`; as etapas de checkout, configuração do Node.js e execução de `npm test` também terminaram com `success`. O fluxo `Publish ICEH PWA` (execução 49) e a implantação do GitHub Pages associados ao mesmo commit também terminaram com `success`.
+
+**Conferência matemática:** o núcleo mantém a fórmula e os pesos documentados; os testes cobrem ausência versus zero válido, valores fora da escala, entradas não numéricas, bloqueio de cálculo oficial, pesos individuais, soma das contribuições e tolerância numérica.
+
+**Fonte IBGE:** foi confirmado no diretório oficial de arquivos XLS do SCN 2024 o arquivo `tab05.xls`, correspondente à Tabela 5 e à série 2000–2024. A URL direta foi acrescentada ao documento `docs/base-oficial-ibge-scn-2024.md`.
+
+**Limite desta etapa:** a listagem do arquivo foi confirmada, mas sua extração, abertura e conferência de abas, linhas, colunas, unidades e revisões ainda não foram concluídas. Nenhum dado foi incorporado nem pontuação foi produzida.
+
+**Integridade:** esta etapa registra verificações técnicas e proveniência documental. Não altera fórmula, pesos, definições históricas, limites U1–U11, mapeamentos U→R/F, dados ou resultados anteriores. A calculadora continua sendo instrumento de simulação não oficial até a validação dos componentes e das evidências.
