@@ -62,3 +62,9 @@
 
 /* Campos guiados com seleções padronizadas */
 .guided-form select,.guided-extra select{min-height:44px}
+
+/* Catálogos multisseleção de setores e consequências */
+.choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:9px}
+.choice{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#0b151b;color:var(--text);font-size:13px;line-height:1.35}
+.choice input{width:18px;height:18px;flex:0 0 18px;margin:0;accent-color:var(--gold)}
+.choice span{min-width:0}

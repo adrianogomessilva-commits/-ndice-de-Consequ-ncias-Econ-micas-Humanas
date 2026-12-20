@@ -40,6 +40,45 @@
 <div class="field"><label for="guided-cost-basis">Natureza do valor</label><select id="guided-cost-basis"><option value="NAO_CLASSIFICADO">Ainda não classificado</option><option value="REALIZADO">Gasto efetivamente realizado</option><option value="DANO_ESTIMADO">Dano ou prejuízo estimado</option><option value="PERDA_ECONOMICA">Perda econômica estimada</option><option value="NECESSIDADE_RECONSTRUCAO">Necessidade de reconstrução</option><option value="ORCADO">Valor orçado ou anunciado</option></select></div>
 </div>
 <div class="field"><label for="guided-cost-notes">O que esse valor representa e qual é a fonte?</label><textarea id="guided-cost-notes" rows="2" maxlength="2000" placeholder="Ex.: danos à infraestrutura, perdas de produção, custo de recuperação; informe a fonte se souber."></textarea></div>
+<div class="field"><label>Setores econômicos e serviços possivelmente afetados (selecione todos os aplicáveis)</label><div class="choice-grid"><label class="choice"><input type="checkbox" name="guided-sectors" value="AGRICULTURA"><span>Agricultura e pecuária</span></label>
+<label class="choice"><input type="checkbox" name="guided-sectors" value="INDUSTRIA"><span>Indústria e manufatura</span></label>
+<label class="choice"><input type="checkbox" name="guided-sectors" value="COMERCIO"><span>Comércio</span></label>
+<label class="choice"><input type="checkbox" name="guided-sectors" value="SERVICOS"><span>Serviços</span></label>
+<label class="choice"><input type="checkbox" name="guided-sectors" value="EMPREGO"><span>Emprego e trabalho</span></label>
+<label class="choice"><input type="checkbox" name="guided-sectors" value="RENDA"><span>Renda e pobreza</span></label>
+<label class="choice"><input type="checkbox" name="guided-sectors" value="FINANCAS"><span>Sistema financeiro e crédito</span></label>
+<label class="choice"><input type="checkbox" name="guided-sectors" value="ENERGIA"><span>Energia e combustíveis</span></label>
+<label class="choice"><input type="checkbox" name="guided-sectors" value="AGUA"><span>Água e saneamento</span></label>
+<label class="choice"><input type="checkbox" name="guided-sectors" value="ALIMENTACAO"><span>Alimentação e abastecimento</span></label>
+<label class="choice"><input type="checkbox" name="guided-sectors" value="TRANSPORTE"><span>Transportes e logística</span></label>
+<label class="choice"><input type="checkbox" name="guided-sectors" value="INFRAESTRUTURA"><span>Infraestrutura e construção</span></label>
+<label class="choice"><input type="checkbox" name="guided-sectors" value="SAUDE"><span>Saúde</span></label>
+<label class="choice"><input type="checkbox" name="guided-sectors" value="EDUCACAO"><span>Educação</span></label>
+<label class="choice"><input type="checkbox" name="guided-sectors" value="HABITACAO"><span>Habitação</span></label>
+<label class="choice"><input type="checkbox" name="guided-sectors" value="TURISMO"><span>Turismo</span></label>
+<label class="choice"><input type="checkbox" name="guided-sectors" value="COMUNICACOES"><span>Comunicações e tecnologia</span></label>
+<label class="choice"><input type="checkbox" name="guided-sectors" value="SETOR_PUBLICO"><span>Finanças e serviços públicos</span></label>
+<label class="choice"><input type="checkbox" name="guided-sectors" value="COMERCIO_EXTERIOR"><span>Comércio exterior</span></label>
+<label class="choice"><input type="checkbox" name="guided-sectors" value="MEIO_AMBIENTE"><span>Meio ambiente e recursos naturais</span></label></div></div>
+<div class="field"><label>Tipos de consequências observadas ou investigadas (selecione todos os aplicáveis)</label><div class="choice-grid"><label class="choice"><input type="checkbox" name="guided-impacts" value="MORTES"><span>Mortes e desaparecimentos</span></label>
+<label class="choice"><input type="checkbox" name="guided-impacts" value="FERIMENTOS"><span>Ferimentos e adoecimento</span></label>
+<label class="choice"><input type="checkbox" name="guided-impacts" value="DESLOCAMENTO"><span>Deslocamento e perda de moradia</span></label>
+<label class="choice"><input type="checkbox" name="guided-impacts" value="PERDA_EMPREGO"><span>Perda de emprego e horas trabalhadas</span></label>
+<label class="choice"><input type="checkbox" name="guided-impacts" value="QUEDA_RENDA"><span>Queda de renda e consumo</span></label>
+<label class="choice"><input type="checkbox" name="guided-impacts" value="DANOS_ATIVOS"><span>Danos a bens e ativos físicos</span></label>
+<label class="choice"><input type="checkbox" name="guided-impacts" value="INTERRUPCAO_SERVICOS"><span>Interrupção de serviços essenciais</span></label>
+<label class="choice"><input type="checkbox" name="guided-impacts" value="PERDA_PRODUCAO"><span>Perda de produção e produtividade</span></label>
+<label class="choice"><input type="checkbox" name="guided-impacts" value="INFLACAO_PRECOS"><span>Inflação e aumento de preços</span></label>
+<label class="choice"><input type="checkbox" name="guided-impacts" value="DIVIDA"><span>Endividamento e inadimplência</span></label>
+<label class="choice"><input type="checkbox" name="guided-impacts" value="PERDA_RECEITA_PUBLICA"><span>Perda de receita pública</span></label>
+<label class="choice"><input type="checkbox" name="guided-impacts" value="GASTO_EMERGENCIA"><span>Gastos de resposta e emergência</span></label>
+<label class="choice"><input type="checkbox" name="guided-impacts" value="DANO_AMBIENTAL"><span>Danos ambientais</span></label>
+<label class="choice"><input type="checkbox" name="guided-impacts" value="PERDA_BIODIVERSIDADE"><span>Perda de biodiversidade e recursos naturais</span></label>
+<label class="choice"><input type="checkbox" name="guided-impacts" value="IMPACTO_EDUCACIONAL"><span>Interrupção educacional</span></label>
+<label class="choice"><input type="checkbox" name="guided-impacts" value="IMPACTO_PSICOSSOCIAL"><span>Consequências psicossociais</span></label>
+<label class="choice"><input type="checkbox" name="guided-impacts" value="COMERCIO_LOGISTICA"><span>Ruptura comercial e logística</span></label>
+<label class="choice"><input type="checkbox" name="guided-impacts" value="RECONSTRUCAO"><span>Necessidades de recuperação e reconstrução</span></label>
+<label class="choice"><input type="checkbox" name="guided-impacts" value="OUTRA"><span>Outra consequência / ainda não classificada</span></label></div><p class="guided-note">As seleções são temas de investigação, não confirmação de que o impacto ocorreu. A comprovação depende de evidências específicas.</p></div>
 </details>
 <div class="actions"><button type="submit">Registrar acontecimento</button></div>
 </form>

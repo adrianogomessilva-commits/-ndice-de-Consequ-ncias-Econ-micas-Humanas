@@ -119,6 +119,7 @@ const byId=id=>document.getElementById(id);
 function readLocalList(key){try{const x=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(x)?x.filter(v=>v&&typeof v==="object"&&typeof v.id==="string"):[]}catch{return []}}
 function writeLocalList(key,x){try{localStorage.setItem(key,JSON.stringify(x));return true}catch{result.textContent="Falha ao salvar no dispositivo. Exporte os dados e verifique o espaço disponível.";return false}}
 function val(id){return byId(id).value.trim()}
+function checkedValues(name){return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(input=>input.value)}
 function setFieldValue(id,value){const field=byId(id),v=value||"";if(field.tagName==="SELECT"&&v&&!Array.from(field.options).some(o=>o.value===v)){const option=node("option",v+" (registro anterior)");option.value=v;field.append(option)}field.value=v}
 function newId(){return globalThis.crypto?.randomUUID?.()||("iceh-"+Date.now()+"-"+Math.random().toString(36).slice(2))}
 function node(tag,text,cls){const x=document.createElement(tag);x.textContent=text??"";if(cls)x.className=cls;return x}
@@ -151,7 +152,9 @@ byId("guided-form").addEventListener("submit",e=>{
   axis2:{eventDuration:val("guided-event-duration"),status:"INFORMACAO_PRELIMINAR"},
   axis3:{recoveryDuration:val("guided-recovery"),status:"INFORMACAO_PRELIMINAR"},
   axis4:{consequenceStatus:val("guided-consequence-status")||"NAO_AVALIADO",notes:val("guided-consequence-notes"),status:"NAO_VALIDADO"},
-  axis5:{reportedValue:costValue,currency:val("guided-currency"),valueBasis:val("guided-cost-basis")||"NAO_CLASSIFICADO",notes:val("guided-cost-notes"),status:"VALOR_NAO_VERIFICADO"}
+  axis5:{reportedValue:costValue,currency:val("guided-currency"),valueBasis:val("guided-cost-basis")||"NAO_CLASSIFICADO",notes:val("guided-cost-notes"),status:"VALOR_NAO_VERIFICADO"},
+  sectors:checkedValues("guided-sectors"),
+  impactTypes:checkedValues("guided-impacts")
  };
  const item={id:newId(),name,category:val("guided-kind"),country:val("guided-place"),countryName:val("guided-place")?countryDisplay(val("guided-place")):"",unit:"Não especificada",start:"",end:"",horizon:"",notes:[periodText&&("Período informado: "+periodText),val("guided-description")].filter(Boolean).join("\n"),investigation,createdAt:new Date().toISOString(),status:"REGISTRO_NAO_VALIDADO",origin:"FLUXO_SIMPLIFICADO"};
  if(writeLocalList(EVENT_STORE,[...readLocalList(EVENT_STORE),item])){
@@ -175,7 +178,9 @@ function renderGuidedRecords(){
     inv.axis2?.eventDuration&&("Duração: "+inv.axis2.eventDuration),
     inv.axis3?.recoveryDuration&&("Recuperação: "+inv.axis3.recoveryDuration),
     "Consequências: "+({EM_CURSO:"em curso",PARCIALMENTE_RESOLVIDAS:"parcialmente resolvidas",ENCERRADAS:"informadas como encerradas",INDETERMINADO:"indeterminadas",NAO_AVALIADO:"não avaliadas"}[inv.axis4?.consequenceStatus]||"não avaliadas"),
-    inv.axis5?.reportedValue!==null&&inv.axis5?.reportedValue!==undefined&&("Valor informado: "+inv.axis5.reportedValue+" "+(inv.axis5.currency||"moeda não informada"))
+    inv.axis5?.reportedValue!==null&&inv.axis5?.reportedValue!==undefined&&("Valor informado: "+inv.axis5.reportedValue+" "+(inv.axis5.currency||"moeda não informada")),
+    inv.sectors?.length&&("Setores: "+inv.sectors.join(", ")),
+    inv.impactTypes?.length&&("Consequências investigadas: "+inv.impactTypes.join(", "))
    ].filter(Boolean);
    card.append(node("p",facts.join(" · ")));
   }

@@ -87,3 +87,8 @@ O formulário dos cinco eixos oferece faixas selecionáveis para duração do ac
 ## Catálogo de instituições e fontes — ICEH-CALC-010
 
 O campo de instituição/autor/fonte no cadastro de evidências oferece sugestões de organismos internacionais, instituições brasileiras, bancos centrais, órgãos públicos e fontes acadêmicas. O campo continua aceitando texto livre para autores, instituições e publicações não incluídos no catálogo. As sugestões servem apenas para padronizar a identificação informada: não certificam a autenticidade do documento, a qualidade da instituição, a independência da estimativa ou a validade do dado. A URL, o título, o método, o período e as limitações continuam registrados separadamente. Registros anteriores permanecem compatíveis, pois o valor final continua armazenado no mesmo campo `source`.
+
+
+## Catálogos de setores e consequências — ICEH-CALC-011
+
+O fluxo simplificado permite selecionar simultaneamente setores econômicos e serviços possivelmente afetados, além de tipos de consequências a investigar. Os setores incluem atividades produtivas, trabalho, renda, finanças, energia, água, alimentação, transporte, infraestrutura, saúde, educação, habitação, turismo, comunicações, setor público, comércio exterior e meio ambiente. Os tipos de consequência incluem efeitos humanos, sociais, econômicos, físicos, ambientais e necessidades de recuperação. As seleções são armazenadas em listas separadas dentro do objeto de investigação do acontecimento e acompanham o backup local já existente. São marcadores de escopo investigativo, não evidência de ocorrência, magnitude, causalidade ou responsabilidade. Nenhuma pontuação, conversão, agregação ou alteração de fórmula é aplicada.

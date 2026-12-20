@@ -94,3 +94,14 @@
 **Compatibilidade:** o valor continua sendo salvo no campo textual `source`, sem mudança no formato dos registros, IDs, backups ou fluxo de edição. Dados antigos permanecem preservados.
 **Integridade:** uma sugestão não autentica o documento nem valida o dado, a independência da fonte ou sua adequação metodológica. Nenhuma alteração na fórmula, pesos, componentes, pontuação ou regras de bloqueio.
 **Cache:** versão do shell PWA atualizada para `iceh-shell-v10`.
+
+
+## ICEH-CALC-011 — Catálogos multisseleção de setores e consequências
+
+**Estado:** implementado no fluxo simplificado; aguardando testes automatizados e confirmação da publicação.
+**Setores:** seleção múltipla de agricultura/pecuária, indústria, comércio, serviços, emprego, renda, finanças/crédito, energia, água/saneamento, alimentação, transporte/logística, infraestrutura, saúde, educação, habitação, turismo, comunicações/tecnologia, setor público, comércio exterior e meio ambiente.
+**Tipos de consequências:** seleção múltipla de efeitos humanos, sociais, econômicos, físicos, ambientais e necessidades de recuperação, incluindo mortes/desaparecimentos, ferimentos/adoecimento, deslocamento, perda de emprego/renda, danos a ativos, interrupção de serviços, perda de produção, inflação, endividamento, perda de receita pública, gastos emergenciais, danos ambientais, interrupção educacional, efeitos psicossociais e ruptura logística.
+**Persistência:** os valores são gravados em investigation.sectors e investigation.impactTypes, sem substituir os campos existentes. O backup local já inclui os objetos completos de acontecimentos. Registros anteriores sem essas propriedades continuam válidos e compatíveis.
+**Limites:** as opções identificam setores e consequências a investigar; não confirmam que ocorreram, não medem magnitude, não atribuem causalidade e não representam classificação oficial. A comprovação exige evidências vinculadas.
+**Integridade:** nenhuma alteração na fórmula ICEH, nos pesos, nos componentes R1–R5/F1–F6, nas regras de cálculo ou nos critérios de bloqueio.
+**Cache:** versão do shell PWA atualizada para iceh-shell-v11.
