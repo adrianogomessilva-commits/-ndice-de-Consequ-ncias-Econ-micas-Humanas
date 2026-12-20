@@ -196,3 +196,16 @@
 
 **Integridade:** esta auditoria não altera fórmula, pesos, definições, limites, mapeamentos históricos, dados ou resultados. A calculadora continua identificada como simulação não oficial; a ausência de definições ou evidências continua impedindo resultado oficial.
 
+
+
+## ICEH-CALC-020 — Confirmação da publicação e busca documental da planilha mestra
+
+**CI e publicação:** os fluxos do commit `3ed4ca483dfdb203d760f601dcf455cd047e42fe` foram consultados novamente. `ICEH — testes automatizados` (execução `50587560253`) e `Publish ICEH PWA` (execução `50587560277`) terminaram com `success`. A API do Cloudflare Pages confirmou a implantação de produção vinculada ao mesmo commit, com as etapas `queued`, `initialize`, `clone_repo`, `build` e `deploy` concluídas em `success`. URL: https://iceh-121.pages.dev.
+
+**Busca documental:** a busca semântica na Biblioteca e o inventário de planilhas localizaram apenas `ICEH_checklist_de_conclusao_e_envio.xlsx` como arquivo ICEH. Ele contém pendências e uma ficha vazia para R1–R5/F1–F6; não é a planilha mestra histórica de 11 abas. Também foram examinadas a raiz, `docs`, `data` e as árvores recursivas das branches `main`, `feature/iceh-calculadora-da-maldade-humana-2026-12-18`, `maintenance/iceh-input-validation-2026-12-18` e a branch de Android. Nenhuma contém a planilha mestra ou a antiga Tabela 5 do ICEH.
+
+**Conclusão:** a planilha mestra histórica, os limites originais U1–U11 e o mapeamento histórico U→R/F continuam NÃO LOCALIZADOS nas fontes examinadas. Os documentos atuais são registros de reconstrução controlada e declaram que as definições substantivas aguardam validação; não comprovam recuperação dos parâmetros históricos.
+
+**Próxima ação:** localizar a planilha mestra original fora das fontes examinadas, por exemplo em arquivo antigo ainda não enviado nesta conversa ou em outra pasta/conta. Se não puder ser recuperada, qualquer reconstrução será identificada como proposta nova, versionada e submetida à validação, nunca como restauração do original.
+
+**Integridade:** nenhuma fórmula, peso, limite, definição, mapeamento, dado, resultado ou registro anterior foi alterado. A fórmula ICEH = 0,5 × R + 0,5 × F e os pesos permanecem intactos. O resultado oficial continua bloqueado até a validação dos onze componentes e suas evidências.
