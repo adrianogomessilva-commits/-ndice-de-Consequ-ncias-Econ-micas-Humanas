@@ -82,3 +82,8 @@ O catálogo não presume quais países foram afetados: a seleção continua send
 ## Catálogos guiados adicionais — ICEH-CALC-009
 
 O formulário dos cinco eixos oferece faixas selecionáveis para duração do acontecimento e tempo de recuperação, e o cadastro de evidências oferece unidades de medida comuns em uma lista padronizada. As opções são categorias de entrada, não estimativas automáticas nem substitutos de valores precisos. Quando uma unidade ou duração específica não estiver na lista, há opção de classificação não padronizada. Ao editar registros antigos, valores históricos que não existam no catálogo são preservados como opções legadas. Nenhuma conversão, agregação ou pontuação automática é aplicada por esta mudança.
+
+
+## Catálogo de instituições e fontes — ICEH-CALC-010
+
+O campo de instituição/autor/fonte no cadastro de evidências oferece sugestões de organismos internacionais, instituições brasileiras, bancos centrais, órgãos públicos e fontes acadêmicas. O campo continua aceitando texto livre para autores, instituições e publicações não incluídos no catálogo. As sugestões servem apenas para padronizar a identificação informada: não certificam a autenticidade do documento, a qualidade da instituição, a independência da estimativa ou a validade do dado. A URL, o título, o método, o período e as limitações continuam registrados separadamente. Registros anteriores permanecem compatíveis, pois o valor final continua armazenado no mesmo campo `source`.

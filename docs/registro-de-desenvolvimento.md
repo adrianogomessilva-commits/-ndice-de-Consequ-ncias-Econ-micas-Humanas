@@ -83,3 +83,14 @@
 **Compatibilidade:** edição de registros antigos agora acrescenta ao seletor uma opção legada quando o valor armazenado não pertence ao catálogo; isso evita apagar ou substituir silenciosamente dados históricos.
 **Limites:** faixas temporais são classificações de entrada, não durações exatas. O valor original, a fonte e o período devem continuar documentados quando disponíveis. Nenhuma conversão de unidade, estimativa, agregação ou pontuação foi criada.
 **Integridade:** armazenamento local, IDs, vínculos, fórmula, pesos e critérios de validação preservados.
+
+
+## ICEH-CALC-010 — Sugestões de instituições e fontes no cadastro documental
+
+**Estado:** interface atualizada; aguardando testes automatizados e confirmação da publicação.
+**Problema tratado:** o campo de fonte exigia digitação integral, mesmo para instituições recorrentes.
+**Interface:** inclusão de sugestões selecionáveis via lista de preenchimento para organismos internacionais, instituições brasileiras, bancos centrais, órgãos públicos e fontes acadêmicas.
+**Flexibilidade:** o campo permanece editável e aceita qualquer outra instituição, autor ou publicação; o catálogo não é apresentado como exaustivo.
+**Compatibilidade:** o valor continua sendo salvo no campo textual `source`, sem mudança no formato dos registros, IDs, backups ou fluxo de edição. Dados antigos permanecem preservados.
+**Integridade:** uma sugestão não autentica o documento nem valida o dado, a independência da fonte ou sua adequação metodológica. Nenhuma alteração na fórmula, pesos, componentes, pontuação ou regras de bloqueio.
+**Cache:** versão do shell PWA atualizada para `iceh-shell-v10`.
