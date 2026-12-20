@@ -68,3 +68,5 @@
 .choice{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#0b151b;color:var(--text);font-size:13px;line-height:1.35}
 .choice input{width:18px;height:18px;flex:0 0 18px;margin:0;accent-color:var(--gold)}
 .choice span{min-width:0}
+
+.catalog-field{border:1px solid var(--line,#344);border-radius:12px;padding:12px;margin:12px 0;min-width:0}.catalog-field legend{font-weight:650;padding:0 6px}.check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px 14px}.check-grid label{display:flex;align-items:flex-start;gap:7px;font-size:.94rem}.check-grid input{margin-top:3px;flex:0 0 auto}

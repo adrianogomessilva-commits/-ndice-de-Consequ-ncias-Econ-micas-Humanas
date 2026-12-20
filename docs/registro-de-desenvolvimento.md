@@ -105,3 +105,14 @@
 **Limites:** as opções identificam setores e consequências a investigar; não confirmam que ocorreram, não medem magnitude, não atribuem causalidade e não representam classificação oficial. A comprovação exige evidências vinculadas.
 **Integridade:** nenhuma alteração na fórmula ICEH, nos pesos, nos componentes R1–R5/F1–F6, nas regras de cálculo ou nos critérios de bloqueio.
 **Cache:** versão do shell PWA atualizada para iceh-shell-v11.
+
+
+## ICEH-CALC-011 — Catálogos de setores e tipos de consequências
+
+**Estado:** implementado no fluxo simplificado e no cadastro técnico; testes automatizados e publicação a confirmar.
+**Setores:** seleção múltipla para emprego/trabalho, renda/salários, saúde, educação, energia, alimentação/agricultura, água/saneamento, indústria/produção, comércio/serviços, transporte/logística, habitação, finanças/crédito, infraestrutura/construção, meio ambiente, tecnologia/telecomunicações, turismo e administração pública.
+**Consequências:** seleção múltipla para mortes/lesões, saúde/doenças, desemprego, renda/pobreza, produção/produtividade, danos a ativos/infraestrutura, interrupção de serviços, deslocamento/moradia, inflação/custo de vida, endividamento, comércio/investimento, degradação ambiental, interrupção educacional, insegurança alimentar, efeitos fiscais/dívida e outras consequências.
+**Persistência e compatibilidade:** novas seleções são gravadas em arrays `sectors` e `impactCategories` nos registros de acontecimentos; registros antigos sem esses campos continuam compatíveis e não são reescritos.
+**Limites:** taxonomia operacional proposta, não classificação oficial universal nem prova de ocorrência. Selecionar setor ou consequência não demonstra impacto, causalidade ou magnitude.
+**Integridade:** fórmula, pesos, componentes R1–R5 e F1–F6, mapeamentos, limites e bloqueios não foram alterados. Nenhuma pontuação é produzida.
+**Cache:** `iceh-shell-v11`.
