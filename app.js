@@ -3,16 +3,17 @@ import { summarizeRegistryCompleteness } from "./registry-quality.js";
 
 const tabButtons=[...document.querySelectorAll('[role="tab"][data-tab]')];
 const tabPanels=[...document.querySelectorAll('[role="tabpanel"][data-panel]')];
-function activateTab(name,focus=false){
+function activateTab(name,focus=false,scroll=false){
  const technicalArea=document.querySelector(".technical-area");
  const technicalTabs=["r","f","check","method"];
  if(technicalArea)technicalArea.open=technicalTabs.includes(name);
  for(const button of tabButtons){const selected=button.dataset.tab===name;button.setAttribute("aria-selected",String(selected));button.tabIndex=selected?0:-1;button.classList.toggle("active",selected);if(selected&&focus)button.focus()}
  for(const panel of tabPanels)panel.hidden=panel.dataset.panel!==name;
+ if(scroll)document.querySelector('[data-panel="'+name+'"]')?.scrollIntoView({behavior:"smooth",block:"start"});
 }
 for(const button of tabButtons){
- button.addEventListener("click",()=>activateTab(button.dataset.tab));
- button.addEventListener("keydown",event=>{const i=tabButtons.indexOf(button);let n=i;if(event.key==="ArrowRight")n=(i+1)%tabButtons.length;else if(event.key==="ArrowLeft")n=(i-1+tabButtons.length)%tabButtons.length;else if(event.key==="Home")n=0;else if(event.key==="End")n=tabButtons.length-1;else return;event.preventDefault();activateTab(tabButtons[n].dataset.tab,true)});
+ button.addEventListener("click",()=>activateTab(button.dataset.tab,false,true));
+ button.addEventListener("keydown",event=>{const i=tabButtons.indexOf(button);let n=i;if(event.key==="ArrowRight")n=(i+1)%tabButtons.length;else if(event.key==="ArrowLeft")n=(i-1+tabButtons.length)%tabButtons.length;else if(event.key==="Home")n=0;else if(event.key==="End")n=tabButtons.length-1;else return;event.preventDefault();activateTab(tabButtons[n].dataset.tab,true,true)});
 }
 activateTab("overview");
 
@@ -173,7 +174,7 @@ function renderRegistrySummary(){
  const summary=summarizeRegistryCompleteness(readLocalList(EVENT_STORE),readLocalList(EVIDENCE_STORE));
  const lines=[
   ["Acontecimentos sem evidência vinculada",summary.eventsWithoutEvidence],
-  ["Acontecimentos sem período inicial e final registrados",summary.eventsWithoutCompletePeriod],
+  ["Acontecimentos sem início do período documentado",summary.eventsWithoutStartDate],
   ["Acontecimentos sem abrangência territorial/populacional",summary.eventsWithoutGeography],
   ["Evidências sem acontecimento válido vinculado",summary.evidenceUnlinked],
   ["Evidências sem URL ou localização no documento",summary.evidenceWithoutLocator],
