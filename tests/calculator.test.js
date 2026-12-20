@@ -58,3 +58,21 @@ test("progress treats zero as a supplied valid value",()=>{
  assert.equal(p.supplied,11);
  assert.equal(p.ready,true);
 });
+
+test("component audit exposes the original weights and reproduces the score",()=>{
+ const x=all(50); x.F1=100; x.R4=0;
+ const r=calculateICEH(x);
+ assert.equal(r.audit.groupWeights.R,0.5);
+ assert.equal(r.audit.groupWeights.F,0.5);
+ for(const k of ["R1","R2","R3","R4","R5"]) assert.equal(r.audit.components[k].weight,0.10);
+ for(const k of ["F1","F2","F3","F4","F5","F6"]) assert.equal(r.audit.components[k].weight,1/12);
+ assert.equal(r.audit.components.R4.contribution,0);
+ assert.equal(r.audit.components.F1.contribution,100/12);
+ assert.ok(r.audit.withinTolerance);
+ assert.ok(Math.abs(r.audit.contributionSum-r.score)<1e-10);
+});
+test("component audit keeps all eleven observations separately identifiable",()=>{
+ const r=calculateICEH(all(0));
+ assert.deepEqual(Object.keys(r.audit.components),["R1","R2","R3","R4","R5","F1","F2","F3","F4","F5","F6"]);
+ assert.equal(Object.values(r.audit.components).every(x=>x.value===0&&x.contribution===0),true);
+});

@@ -99,7 +99,7 @@ document.querySelector("#calculate").addEventListener("click",()=>{
 });
 document.querySelector("#save").addEventListener("click",()=>{
  if(!latest){result.textContent="Calcule uma simulação completa antes de salvar.";return}
- const all=records();const item={id:crypto.randomUUID(),name:caseName.value.trim(),period:period.value,createdAt:new Date().toISOString(),score:latest.calculated.score,R:latest.calculated.R,F:latest.calculated.F,values:latest.values,official:false};
+ const all=records();const item={id:crypto.randomUUID(),name:caseName.value.trim(),period:period.value,createdAt:new Date().toISOString(),score:latest.calculated.score,R:latest.calculated.R,F:latest.calculated.F,values:latest.values,audit:latest.calculated.audit,official:false};
  all.push(item);if(!persistRecords(all))return;renderRecords();result.textContent+=" Simulação salva somente neste dispositivo.";
 });
 document.querySelector("#clear").addEventListener("click",()=>{root.querySelectorAll("input").forEach(x=>{x.value="";x.removeAttribute("aria-invalid")});caseName.value="";latest=null;result.textContent="Resultado bloqueado: faltam dados."});

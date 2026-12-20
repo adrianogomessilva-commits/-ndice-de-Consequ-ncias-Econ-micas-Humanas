@@ -66,13 +66,27 @@ export function calculateICEH(input) {
   const R = mean(COMPONENTS.R);
   const F = mean(COMPONENTS.F);
   const score = 0.5*R + 0.5*F;
+  const componentAudit = Object.fromEntries([
+    ...COMPONENTS.R.map(key => [key, { value:checked.values[key], weight:WEIGHTS.R.each, contribution:checked.values[key]*WEIGHTS.R.each }]),
+    ...COMPONENTS.F.map(key => [key, { value:checked.values[key], weight:WEIGHTS.F.each, contribution:checked.values[key]*WEIGHTS.F.each }])
+  ]);
+  const contributionSum = Object.values(componentAudit).reduce((sum,item)=>sum+item.contribution,0);
+  const difference = contributionSum-score;
   return {
     status:"SIMULATION_ONLY",
     official:false,
     R, F, score,
     contributions:{
-      R: Object.fromEntries(COMPONENTS.R.map(k=>[k,checked.values[k]*WEIGHTS.R.each])),
-      F: Object.fromEntries(COMPONENTS.F.map(k=>[k,checked.values[k]*WEIGHTS.F.each]))
+      R: Object.fromEntries(COMPONENTS.R.map(k=>[k,componentAudit[k].contribution])),
+      F: Object.fromEntries(COMPONENTS.F.map(k=>[k,componentAudit[k].contribution]))
+    },
+    audit:{
+      formula:"0.5 × mean(R1…R5) + 0.5 × mean(F1…F6)",
+      groupWeights:{R:WEIGHTS.R.total,F:WEIGHTS.F.total},
+      components:componentAudit,
+      contributionSum,
+      differenceFromScore:difference,
+      withinTolerance:Math.abs(difference)<1e-10
     },
     rule:"All 11 components are required. Missing data blocks calculation; weights are never redistributed."
   };

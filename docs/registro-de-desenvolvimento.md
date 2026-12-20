@@ -141,3 +141,13 @@
 **Uso previsto:** conferir as séries-base de R1 (PIB total), R3 (consumo das famílias) e R5 (exportações de bens e serviços), conforme pendências do checklist.
 **Estado:** proveniência identificada; arquivo XLS/ODS ainda precisa ser obtido, aberto e conferido por aba, linha, coluna, unidade, período e revisão. Nenhum valor foi extraído ou transformado nesta etapa.
 **Integridade:** não foram alterados fórmula, pesos, limites ou notas de componentes.
+
+
+
+## ICEH-CALC-015 — Memória de cálculo por componente
+
+**Objetivo:** tornar cada simulação matematicamente conferível sem alterar o modelo histórico.
+**Implementação:** o núcleo passa a retornar, para cada R1–R5 e F1–F6, o valor informado, o peso aplicado e a contribuição individual ao resultado. A memória registra também a fórmula, os pesos dos grupos, a soma das contribuições e a diferença numérica em relação ao ICEH calculado.
+**Persistência:** novas simulações salvas passam a incluir essa memória de cálculo no registro local e nos backups já existentes. Registros antigos permanecem compatíveis e não são modificados.
+**Testes:** verificam os pesos de 10% em R, 1/12 em F, os pesos de 50% por dimensão, a identificação dos onze componentes e a reconciliação da soma das contribuições com o resultado, dentro de tolerância numérica de 1e-10.
+**Integridade:** a fórmula ICEH = 0,5 × R + 0,5 × F, as definições, os limites, os mapeamentos e os critérios de bloqueio permanecem inalterados. A memória melhora a rastreabilidade matemática; não valida evidências nem transforma simulação em resultado oficial.
