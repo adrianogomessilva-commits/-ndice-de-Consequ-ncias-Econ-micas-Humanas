@@ -11,7 +11,8 @@ Instituto Brasileiro de Geografia e Estatística (IBGE), *Sistema de Contas Naci
 - Página oficial da publicação: https://www.ibge.gov.br/estatisticas/economicas/contas-nacionais/9052-sistema-de-contas-nacionais-novoportal/economicas/contas-nacionais/9052-sistema-de-contas-nacionais-brasil.html
 - Índice oficial das tabelas sinóticas 2024: https://ftp.ibge.gov.br/Contas_Nacionais/Sistema_de_Contas_Nacionais/2024/indice_tabelas_sinoticas.pdf
 - Diretório oficial de arquivos XLS: https://ftp.ibge.gov.br/Contas_Nacionais/Sistema_de_Contas_Nacionais/2024/tabelas_xls/sinoticas/
-- Arquivo identificado: `tab05.xls` (diretório oficial acima).
+- Arquivo identificado no diretório oficial: `tab05.xls`.
+- URL direta do arquivo listado pelo IBGE: https://ftp.ibge.gov.br/Contas_Nacionais/Sistema_de_Contas_Nacionais/2024/tabelas_xls/sinoticas/tab05.xls.
 
 A página do IBGE informa que a publicação de 2024 apresenta as Tabelas de Recursos e Usos e as Tabelas Sinóticas para 2000–2024. A Tabela 5 é intitulada “Componentes do Produto Interno Bruto sob as três óticas, valores correntes e constantes e variação de volume, preço e valor”.
 
