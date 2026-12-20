@@ -44,3 +44,6 @@
 .technical-area>summary{cursor:pointer;color:var(--gold);font-weight:750;padding:5px}
 .technical-area>summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .technical-area>.muted{font-size:13px}
+
+.record-actions{display:flex;gap:6px;align-items:center;justify-content:flex-end;grid-column:2;grid-row:1 / span 4}.record-actions button{white-space:nowrap}.record-actions .small{margin:0}
+@media(max-width:520px){.record-actions{grid-column:1/-1;grid-row:auto;justify-content:flex-start}}
