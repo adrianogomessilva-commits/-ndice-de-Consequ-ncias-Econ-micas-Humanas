@@ -98,3 +98,7 @@ O fluxo simplificado permite selecionar simultaneamente setores econômicos e se
 ## Fonte oficial IBGE — SCN 2024
 
 A referência oficial identificada para a conferência das séries macroeconômicas de R1, R3 e R5 é a Tabela 5 do Sistema de Contas Nacionais 2024 (referência 2010), com tabelas sinóticas cobrindo 2000–2024. A localização da fonte não equivale à extração ou validação dos dados. Consulte [docs/base-oficial-ibge-scn-2024.md](docs/base-oficial-ibge-scn-2024.md) para o registro de proveniência e as pendências de conferência.
+
+## Relação com a Quinta Revolução Industrial GENIALIDADE
+
+O ICEH poderá, em uma investigação futura e delimitada, contribuir para estudar consequências humanas e econômicas de mudanças tecnológicas ou produtivas. Isso dependerá de perguntas específicas, fontes adequadas, método definido e evidência suficiente. O ICEH permanece uma pesquisa independente; sua fórmula e seus componentes não foram convertidos em medida oficial da Quinta Revolução Industrial, e não existe integração técnica neste momento.
