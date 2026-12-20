@@ -125,3 +125,11 @@
 **Compatibilidade:** registros anteriores que armazenaram setores e consequências nos campos legados `investigation.sectors` e `investigation.impactTypes` continuam sendo exibidos. Os rótulos antigos são reconhecidos; os registros não são regravados nem descartados.
 **Integridade:** fórmula, pesos, componentes, mapeamentos e regras de cálculo não foram alterados.
 **Cache:** `iceh-shell-v12`.
+
+
+## ICEH-CALC-013 — Migração segura de seleções legadas
+
+**Ajuste:** ao abrir registros antigos na edição técnica, o sistema recupera as seleções armazenadas no formato anterior. Ao salvar, mantém valores legados sem opção equivalente no catálogo atual e atualiza os campos canônicos com as seleções atuais.
+**Exibição:** as listas de acontecimentos e do fluxo simplificado leem os campos atuais e, quando necessário, os campos legados. Arrays vazios não ocultam dados antigos.
+**Integridade:** nenhuma informação de seleção é descartada por incompatibilidade de nomenclatura; não há validação automática dos impactos.
+**Método:** fórmula, pesos, componentes e regras de cálculo permanecem inalterados.
