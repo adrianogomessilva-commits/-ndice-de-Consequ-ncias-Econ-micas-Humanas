@@ -95,3 +95,5 @@
 .tab-nav{scroll-behavior:smooth}
 .tab-button{min-height:44px}
 @media(max-width:520px){.field-help{font-size:11px}.entry-quality{padding:12px}}
+
+.tab-panel{scroll-margin-top:14px}
