@@ -32,7 +32,9 @@ A investigação de cada acontecimento será organizada em cinco eixos: (1) caus
 
 - [Estrutura de investigação em cinco eixos](docs/estrutura-investigacao-cinco-eixos.md)
 
-## Experiência do usuário
+## Registro inicial dos cinco eixos
+
+O fluxo guiado permite registrar, de forma opcional e preliminar, informações sobre causa/responsabilidade, duração do acontecimento, tempo de recuperação, persistência das consequências e valor/categoria do prejuízo. Esses dados são anexados ao registro local do acontecimento e incluídos no backup existente. O preenchimento não valida alegações, não substitui pesquisa documental e não gera pontuação.\n\n## Experiência do usuário
 
 A entrada principal do sistema é orientada ao acontecimento e usa linguagem cotidiana. A pessoa informa o que ocorreu, onde, quando e o que deseja compreender; não precisa conhecer códigos, parâmetros ou fórmulas. A área de pesquisa e cálculo fica separada em uma seção técnica. O registro inicial não gera pontuação: conclusões só serão exibidas quando houver evidências suficientes e metodologia validada.
 

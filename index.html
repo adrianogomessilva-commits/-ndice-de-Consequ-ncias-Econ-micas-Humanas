@@ -23,6 +23,24 @@
 <div class="field"><label for="guided-kind">Que tipo de acontecimento?</label><select id="guided-kind"><option value="">Ainda não sei</option><option>Crise econômica</option><option>Conflito ou guerra</option><option>Pandemia ou saúde pública</option><option>Desastre ou evento climático</option><option>Política pública</option><option>Choque de mercado</option><option>Infraestrutura ou abastecimento</option><option>Outro</option></select></div>
 </div>
 <div class="field"><label for="guided-description">O que você quer entender sobre esse acontecimento?</label><textarea id="guided-description" rows="3" maxlength="3000" placeholder="Descreva com suas palavras. Ex.: impactos sobre empregos, renda, empresas e população."></textarea></div>
+<details class="guided-extra">
+<summary>Informações adicionais que você já conhece (opcional)</summary>
+<p class="guided-note">Não precisa preencher tudo. O ICEH deverá pesquisar e conferir as informações que faltarem.</p>
+<div class="field"><label for="guided-cause">1. Qual parece ter sido a causa?</label><select id="guided-cause"><option value="NAO_INVESTIGADA">Ainda não investigada</option><option value="NATURAL">Fenômeno natural</option><option value="FALHA_HUMANA">Falha humana, técnica ou operacional</option><option value="NEGLIGENCIA">Possível negligência ou imprudência</option><option value="FALHA_PLANEJAMENTO">Possível falha de planejamento ou prevenção</option><option value="DELIBERADA">Possível ação deliberada</option><option value="COMBINADA">Causas combinadas</option><option value="INDETERMINADA">Causa indeterminada</option></select></div>
+<div class="field"><label for="guided-cause-notes">O que se sabe sobre a causa ou responsabilidade?</label><textarea id="guided-cause-notes" rows="2" maxlength="2000" placeholder="Informação preliminar; indique se é suspeita, declaração ou conclusão documentada."></textarea></div>
+<div class="fields">
+<div class="field"><label for="guided-event-duration">2. Quanto tempo durou o acontecimento?</label><input id="guided-event-duration" maxlength="120" placeholder="Ex.: algumas horas, 3 dias"></div>
+<div class="field"><label for="guided-recovery">3. Quanto tempo levou a recuperação?</label><input id="guided-recovery" maxlength="120" placeholder="Ex.: 4 anos; ainda em andamento"></div>
+</div>
+<div class="field"><label for="guided-consequence-status">4. As consequências continuam?</label><select id="guided-consequence-status"><option value="NAO_AVALIADO">Ainda não avaliado</option><option value="EM_CURSO">Sim, continuam em curso</option><option value="PARCIALMENTE_RESOLVIDAS">Parcialmente resolvidas</option><option value="ENCERRADAS">Há evidência de encerramento</option><option value="INDETERMINADO">Não foi possível determinar</option></select></div>
+<div class="field"><label for="guided-consequence-notes">Quais consequências permanecem ou foram resolvidas?</label><textarea id="guided-consequence-notes" rows="2" maxlength="2000" placeholder="Ex.: contaminação, deslocamento, perda de produção, reconstrução pendente."></textarea></div>
+<div class="fields">
+<div class="field"><label for="guided-cost">5. Qual custo ou prejuízo foi informado?</label><input id="guided-cost" type="number" min="0" step="any" inputmode="decimal" placeholder="Valor conhecido, se houver"></div>
+<div class="field"><label for="guided-currency">Moeda</label><select id="guided-currency"><option value="">Não informada</option><option value="USD">Dólar (USD)</option><option value="EUR">Euro (EUR)</option><option value="BRL">Real (BRL)</option><option value="JPY">Iene (JPY)</option><option value="UAH">Hryvnia (UAH)</option><option value="OUTRA">Outra / não padronizada</option></select></div>
+<div class="field"><label for="guided-cost-basis">Natureza do valor</label><select id="guided-cost-basis"><option value="NAO_CLASSIFICADO">Ainda não classificado</option><option value="REALIZADO">Gasto efetivamente realizado</option><option value="DANO_ESTIMADO">Dano ou prejuízo estimado</option><option value="PERDA_ECONOMICA">Perda econômica estimada</option><option value="NECESSIDADE_RECONSTRUCAO">Necessidade de reconstrução</option><option value="ORCADO">Valor orçado ou anunciado</option></select></div>
+</div>
+<div class="field"><label for="guided-cost-notes">O que esse valor representa e qual é a fonte?</label><textarea id="guided-cost-notes" rows="2" maxlength="2000" placeholder="Ex.: danos à infraestrutura, perdas de produção, custo de recuperação; informe a fonte se souber."></textarea></div>
+</details>
 <div class="actions"><button type="submit">Registrar acontecimento</button></div>
 </form>
 <div id="guided-feedback" class="guided-feedback" role="status" aria-live="polite">Depois do registro, o ICEH organiza a pesquisa de consequências e evidencia o que já pode ou ainda não pode concluir.</div>

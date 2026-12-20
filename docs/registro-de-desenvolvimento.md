@@ -48,3 +48,16 @@
 **Custos:** distinguir danos diretos a ativos, perdas indiretas de fluxos econômicos, efeitos macroeconômicos, gastos de resposta e necessidades de recuperação/reconstrução. Não somar categorias sobrepostas nem confundir custo estimado, gasto realizado, financiamento e necessidade futura.
 **Referência metodológica externa:** a estrutura dialoga com a abordagem DaLA/PDNA utilizada em avaliações de danos, perdas e necessidades de recuperação, sem copiar seus resultados ou substituir a metodologia própria do ICEH.
 **Integridade:** nenhuma alteração na fórmula ICEH = 0,5 × R + 0,5 × F, nos pesos, nos componentes, nas séries históricas ou nos critérios de bloqueio de resultado oficial.
+
+
+## ICEH-CALC-007 — Registro inicial dos cinco eixos no fluxo guiado
+
+**Estado:** implementado no código; testes e publicação a confirmar.
+**Interface:** seção opcional e recolhida no fluxo simples, para que a pessoa informe apenas o que já sabe, sem tornar os cinco eixos obrigatórios.
+**Eixo 1 — Causa e responsabilidade:** opções preliminares para fenômeno natural, falha humana/técnica, possível negligência/imprudência, falha de planejamento, possível ação deliberada, causas combinadas, causa indeterminada ou não investigada. Texto livre permite registrar a natureza da informação sem tratá-la como fato comprovado.
+**Eixo 2 — Duração do acontecimento:** campo para duração conhecida.
+**Eixo 3 — Tempo de recuperação:** campo para período de recuperação, inclusive quando ainda está em andamento.
+**Eixo 4 — Persistência das consequências:** estado informado e descrição dos efeitos que continuam ou foram encerrados.
+**Eixo 5 — Custo:** valor informado opcional, moeda, natureza do valor e explicação/fonte. O valor é armazenado como informação preliminar, não como custo efetivo validado.
+**Persistência:** os dados estruturados são anexados ao registro do acontecimento já existente no armazenamento local `iceh-events-v1`; exportação de backup já inclui os registros de acontecimentos e, portanto, esses campos adicionais.
+**Integridade:** todos os campos dos cinco eixos são opcionais; nenhum deles gera pontuação ou validação automática. A estrutura não altera fórmula, pesos, componentes R/F ou critérios de bloqueio do ICEH. A classificação de causa é declaratória/preliminar e depende de evidência para qualquer conclusão.
