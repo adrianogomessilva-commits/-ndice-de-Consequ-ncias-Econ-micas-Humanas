@@ -220,3 +220,14 @@
 **Limite operacional:** a tentativa de obter o arquivo binário XLS/ODS diretamente pelo ambiente desta sessão não foi concluída. A localização e a descrição oficial da tabela foram confirmadas, mas nenhum dado foi aberto, extraído, conferido ou incorporado.
 
 **Integridade:** nenhum valor R1, R3 ou R5 foi calculado. Fórmula, pesos, limites, definições, mapeamentos e resultados permanecem inalterados; o resultado oficial continua bloqueado.
+
+
+## ICEH-CALC-022 — Protocolo controlado para extração da Tabela 5 do IBGE
+
+**Nova confirmação:** o índice oficial do diretório ODS do IBGE lista expressamente `tab05.ods` para o SCN 2024. A ficha/checklist ICEH recuperada na Biblioteca identifica R1 (PIB total), R3 (consumo das famílias) e R5 (exportações de bens e serviços) como séries a conferir nessa tabela; o checklist também mantém pendentes R2, R4, F1–F6, o documento-mestre e os limites U1–U11. A ficha de definição dos onze componentes ainda está vazia.
+
+**Aperfeiçoamento documental:** foi acrescentado a `docs/base-oficial-ibge-scn-2024.md` um protocolo de extração controlada que exige identificação de aba/linha/coluna, unidade, ótica, tipo de valor, cobertura temporal, edição, referência metodológica, revisões, ausências, valor bruto, transformação e memória de cálculo. Também exige conferência cruzada XLS/ODS e proíbe transformar uma série em nota ICEH sem regra operacional aprovada.
+
+**Limite:** o arquivo binário `tab05.ods` foi localizado no índice oficial, mas não pôde ser baixado/aberto nesta sessão. Nenhum valor foi extraído. A associação R1/R3/R5 é roteiro de conferência herdado do checklist, não validação final das definições ou pontuações.
+
+**Integridade:** fórmula, pesos, limites, definições e resultados não foram alterados. Resultado oficial continua bloqueado.
