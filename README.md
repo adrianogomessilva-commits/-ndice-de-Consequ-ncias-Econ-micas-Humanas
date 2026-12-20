@@ -77,3 +77,8 @@ Este repositório é público. Não incluir dados pessoais, credenciais, tokens,
 Os campos de país no fluxo simplificado e no cadastro técnico passam a usar seleção por lista, sem exigir que a pessoa digite o nome do país. A lista utiliza os códigos de região ISO 3166-1 alpha-2 e os nomes em português fornecidos pela API Intl.DisplayNames do navegador. A lista inclui países e territórios abrangidos pelo padrão; a apresentação é ordenada alfabeticamente e inclui bandeiras. Registros antigos com texto livre são preservados como opções legadas quando editados. A seleção padroniza o código do país no novo registro. A abrangência da evidência também passa a oferecer categorias geográficas predefinidas.
 
 O catálogo não presume quais países foram afetados: a seleção continua sendo uma informação declarada pelo usuário, sujeita à verificação documental. A seleção de um país não prova causalidade nem impacto. A lista é local e não depende de serviço externo em tempo de uso.
+
+
+## Catálogos guiados adicionais — ICEH-CALC-009
+
+O formulário dos cinco eixos oferece faixas selecionáveis para duração do acontecimento e tempo de recuperação, e o cadastro de evidências oferece unidades de medida comuns em uma lista padronizada. As opções são categorias de entrada, não estimativas automáticas nem substitutos de valores precisos. Quando uma unidade ou duração específica não estiver na lista, há opção de classificação não padronizada. Ao editar registros antigos, valores históricos que não existam no catálogo são preservados como opções legadas. Nenhuma conversão, agregação ou pontuação automática é aplicada por esta mudança.

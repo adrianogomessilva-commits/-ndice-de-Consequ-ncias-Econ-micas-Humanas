@@ -59,3 +59,6 @@
 /* Catálogo de países e territórios: seleção padronizada */
 [data-country-select]{width:100%;min-width:0;background:#0b151b;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit}
 [data-country-select]:focus{outline:2px solid var(--gold);outline-offset:1px}
+
+/* Campos guiados com seleções padronizadas */
+.guided-form select,.guided-extra select{min-height:44px}

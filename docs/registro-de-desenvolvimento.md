@@ -72,3 +72,14 @@
 **Compatibilidade:** valores antigos em texto livre são preservados como opção legada no seletor de edição; os novos registros guardam o código de país e a denominação apresentada.
 **Integridade:** a seleção é declaratória e não comprova que um país foi afetado. Não houve alteração na fórmula, nos pesos, nos componentes R/F, na metodologia de pontuação ou nos dados já registrados.
 **Limites desta etapa:** os campos que descrevem um acontecimento único (nome, período específico e observações) e os metadados singulares de uma fonte (título, autor/instituição, valor e método) continuam podendo exigir texto. A expansão de todos os catálogos temáticos das demais abas será uma etapa separada; esta entrega corrige o catálogo geográfico e a abrangência.
+
+
+## ICEH-CALC-009 — Catálogos guiados de duração e unidade de medida
+
+**Estado:** implementado no código; testes automatizados e publicação a confirmar.
+**Duração do acontecimento:** o campo livre foi substituído por faixas selecionáveis, desde menos de uma hora até mais de cinco anos, com opções para evento contínuo e duração não padronizada.
+**Tempo de recuperação:** o campo livre foi substituído por faixas selecionáveis e estados como recuperação em andamento, parcial/desigual e ausência de recuperação demonstrada.
+**Unidade de evidência:** catálogo com moedas, percentuais, pessoas, quantidades, massa, energia, área, distância, tempo e pontos de índice, além de opção não padronizada.
+**Compatibilidade:** edição de registros antigos agora acrescenta ao seletor uma opção legada quando o valor armazenado não pertence ao catálogo; isso evita apagar ou substituir silenciosamente dados históricos.
+**Limites:** faixas temporais são classificações de entrada, não durações exatas. O valor original, a fonte e o período devem continuar documentados quando disponíveis. Nenhuma conversão de unidade, estimativa, agregação ou pontuação foi criada.
+**Integridade:** armazenamento local, IDs, vínculos, fórmula, pesos e critérios de validação preservados.
