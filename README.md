@@ -95,6 +95,14 @@ O fluxo simplificado permite selecionar simultaneamente setores econômicos e se
 
 
 
+## Associação documental entre evidências e componentes — ICEH-CALC-023
+
+O cadastro de evidências permite marcar, de forma opcional, quais componentes R1–R5 e F1–F6 podem ser relevantes para o documento ou dado registrado. A associação é armazenada no próprio registro de evidência (componentCodes), preserva os campos anteriores e integra o backup JSON existente. Registros antigos sem essa propriedade continuam válidos e aparecem como ainda não associados.
+
+A aba Conferência apresenta a contagem das associações por componente. A contagem exige que a evidência continue vinculada a um acontecimento existente. Marcar um componente não valida a fonte, o conteúdo, a causalidade, a definição, o limite ou a suficiência probatória; não gera nota e não altera a fórmula, os pesos, os limites históricos ou o estado de simulação não oficial. O vínculo é uma etapa de organização documental, não aprovação metodológica.
+
+- [Registro da integração evidência–componente](docs/integracao-evidencias-componentes.md)
+
 ## Fonte oficial IBGE — SCN 2024
 
 A referência oficial identificada para a conferência das séries macroeconômicas de R1, R3 e R5 é a Tabela 5 do Sistema de Contas Nacionais 2024 (referência 2010), com tabelas sinóticas cobrindo 2000–2024. A localização da fonte não equivale à extração ou validação dos dados. Consulte [docs/base-oficial-ibge-scn-2024.md](docs/base-oficial-ibge-scn-2024.md) para o registro de proveniência e as pendências de conferência.
