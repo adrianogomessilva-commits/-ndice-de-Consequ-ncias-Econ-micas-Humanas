@@ -231,3 +231,14 @@
 **Limite:** o arquivo binário `tab05.ods` foi localizado no índice oficial, mas não pôde ser baixado/aberto nesta sessão. Nenhum valor foi extraído. A associação R1/R3/R5 é roteiro de conferência herdado do checklist, não validação final das definições ou pontuações.
 
 **Integridade:** fórmula, pesos, limites, definições e resultados não foram alterados. Resultado oficial continua bloqueado.
+
+
+## ICEH-CALC-023 — Associação documental entre evidências e componentes R/F
+
+**Implementação em branch:** acrescentada seleção opcional dos códigos R1–R5 e F1–F6 ao cadastro de evidências, armazenada como componentCodes. Edição, consulta e backup permanecem compatíveis com os registros anteriores; evidências antigas sem marcação não recebem componente presumido.
+
+**Conferência:** a aba técnica passa a exibir contagens por componente. Apenas registros com acontecimento existente entram na contagem por componente; evidências sem acontecimento válido ou sem associação são mostradas separadamente. A marcação é declaratória, não valida documento, método, causalidade, definição, limite ou suficiência e não produz nota.
+
+**Preservação:** nenhuma alteração em calculator-core.js, fórmula, pesos, limites, definições, mapeamento U1–U11, resultados ou registros existentes. O módulo novo foi incluído no cache offline com versão incrementada; testes de associação e de interface foram acrescentados.
+
+**Pendente:** execução da suíte no GitHub Actions e implantação de prévia Cloudflare para revisão. A planilha mestra histórica e a Tabela 5 original permanecem não localizadas no inventário disponível; portanto, limites U1–U11 e mapeamento histórico U→R/F continuam sem reconstrução.
