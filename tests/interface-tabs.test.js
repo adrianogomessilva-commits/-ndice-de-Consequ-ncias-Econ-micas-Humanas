@@ -33,6 +33,8 @@ test("campos novos de acontecimento e evidência existem no formulário", () => 
   for (const id of ids) {
     assert.ok(html.includes(`id="${id}"`), `campo ${id}`);
   }
+  assert.ok(html.includes('name="evidence-component" value="R1"'));
+  assert.ok(html.includes('name="evidence-component" value="F6"'));
 });
 
 test("os campos novos são preservados na gravação e na edição local", () => {
@@ -46,11 +48,14 @@ test("os campos novos são preservados na gravação e na edição local", () =>
     'baseYear:val("evidence-base-year")'
   ]) assert.ok(app.includes(expression), expression);
   assert.ok(app.includes('["evidence-locator","locator"]'));
+  assert.ok(app.includes('componentCodes:normalizeComponentCodes(checkedValues("evidence-component"))'));
+  assert.ok(app.includes('setCheckedValues("evidence-component",normalizeComponentCodes(item.componentCodes))'));
   assert.ok(app.includes('["event-geography","geography"]'));
 });
 
 test("o módulo de checklist faz parte do cache offline", () => {
   assert.match(serviceWorker, /registry-quality\.js/);
+  assert.match(serviceWorker, /component-evidence\.js/);
 });
 
 test("as abas técnicas continuam bloqueando a pontuação oficial na orientação", () => {
@@ -59,7 +64,7 @@ test("as abas técnicas continuam bloqueando a pontuação oficial na orientaç�
   assert.match(app, /SIMULAÇÃO NÃO OFICIAL/);
 });
 test("a versão do cache offline é atualizada junto com a interface", () => {
-  assert.match(serviceWorker, /iceh-shell-v17/);
+  assert.match(serviceWorker, /iceh-shell-v18/);
 });
 
 test("o fluxo guiado classifica o estado da informação causal e preserva o período em campo próprio", () => {
