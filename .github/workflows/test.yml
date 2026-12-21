@@ -22,6 +22,7 @@ jobs:
           node --check app.js
           node --check calculator-core.js
           node --check registry-quality.js
+          node --check component-evidence.js
           node --check sw.js
       - name: Executar testes automatizados
         run: npm test
