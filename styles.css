@@ -97,3 +97,14 @@
 @media(max-width:520px){.field-help{font-size:11px}.entry-quality{padding:12px}}
 
 .tab-panel{scroll-margin-top:14px}
+
+
+/* Associação preliminar entre evidência documental e componentes ICEH */
+.component-associations{margin:12px 0 16px}
+.component-association-grid label{display:flex;align-items:flex-start;gap:8px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#0b151b;color:var(--text);font-size:13px;line-height:1.35}
+.component-association-grid input{width:17px;height:17px;flex:0 0 17px;margin:2px 0 0;padding:0;accent-color:var(--gold)}
+.component-association-grid span{min-width:0}
+.component-evidence-summary h4{margin:12px 0 6px;color:var(--gold);font-size:13px}
+.component-evidence-summary ul{margin:5px 0 10px;padding-left:20px;columns:2;column-gap:24px}
+.component-evidence-summary li{break-inside:avoid}
+@media(max-width:520px){.component-evidence-summary ul{columns:1}}
